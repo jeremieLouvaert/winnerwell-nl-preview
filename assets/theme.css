@@ -1192,6 +1192,101 @@ button {
   }
 }
 
+/* Stove & Flue Finder + Decision Pack Tables */
+.finder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.finder-option {
+  padding: 22px;
+  text-align: left;
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.finder-option:last-child {
+  border-right: 0;
+}
+
+.finder-option:hover {
+  background: var(--surface);
+}
+
+.finder-option.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.finder-option strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.finder-option span {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.finder-kit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-top: 24px;
+}
+
+.dp-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 36px;
+  font-size: 13px;
+}
+
+.dp-table th,
+.dp-table td {
+  text-align: left;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.dp-table th {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  .finder-grid {
+    grid-template-columns: 1fr;
+  }
+  .finder-option {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .finder-option:last-child {
+    border-bottom: 0;
+  }
+  .dp-table-wrap {
+    overflow-x: auto;
+  }
+}
+
 /* Soft About Statement (Bottom FF Shop) */
 .ff-about-block {
   width: 100%;

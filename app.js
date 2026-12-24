@@ -99,6 +99,10 @@
       returns: 'Retourneren & Herroeping',
       shipping: 'Levering & Verzending',
       guides: 'Gidsen',
+      finder: 'Kachel & Pijp Kiezer',
+      decisionPack: 'Beslisnota 29/12',
+      addKit: 'Voeg complete set toe',
+      kitAddedToast: '{n} artikelen uit de set toegevoegd aan bag',
       gallery: 'Galerij',
       gallerySub: 'Stills & Film',
       galleryMotionTitle: 'Beeld & Film Slot (klaar voor MP4/WebM)',
@@ -196,6 +200,10 @@
       returns: 'Retours & Rétractation',
       shipping: 'Livraison & Frais de port',
       guides: 'Guides',
+      finder: 'Configurateur',
+      decisionPack: 'Note décision 29/12',
+      addKit: 'Ajouter le kit complet',
+      kitAddedToast: '{n} articles du kit ajoutés au panier',
       gallery: 'Galerie',
       gallerySub: 'Photos & Vidéos',
       galleryMotionTitle: 'Emplacement Vidéo (prêt pour MP4/WebM)',
@@ -293,6 +301,10 @@
       returns: 'Shipping & Returns',
       shipping: 'Delivery & Shipping',
       guides: 'Guides',
+      finder: 'Stove & Flue Finder',
+      decisionPack: 'Decision Pack 29/12',
+      addKit: 'Add complete kit',
+      kitAddedToast: '{n} kit items added to bag',
       gallery: 'Gallery',
       gallerySub: 'Stills & Motion',
       galleryMotionTitle: 'Motion Slot (ready for MP4/WebM)',
@@ -390,6 +402,10 @@
       returns: 'Widerruf & Rückgabe',
       shipping: 'Lieferung & Versand',
       guides: 'Ratgeber',
+      finder: 'Ofen- & Rohrfindersystem',
+      decisionPack: 'Entscheidungsvorlage',
+      addKit: 'Komplettset hinzufügen',
+      kitAddedToast: '{n} Set-Artikel zum Warenkorb hinzugefügt',
       gallery: 'Galerie',
       gallerySub: 'Fotos & Filme',
       galleryMotionTitle: 'Video-Slot (bereit für MP4/WebM)',
@@ -653,6 +669,8 @@
     cart: JSON.parse(localStorage.getItem('ww_cart') || '[]'),
     filters: { collection: 'all', pipe: 'all', includeDrafts: false, sort: 'featured' },
     activePipeTab: '63mm',
+    finderSize: '53mm',
+    finderPriority: 'heat',
     faqCat: 'all',
     galleryFilter: 'all',
     lightboxIdx: -1,
@@ -870,9 +888,11 @@
           </ul>
           <h4>${esc(t('serviceHeading'))}</h4>
           <ul class="menu-sub-list">
+            <li><a href="#/finder" data-close-all>${esc(t('finder'))}</a></li>
             <li><a href="#/stockists" data-close-all>${esc(t('stockists'))}</a></li>
             <li><a href="#/contact" data-close-all>${esc(t('contact'))}</a></li>
             <li><a href="#/legal/terms" data-close-all>${esc(t('terms'))}</a></li>
+            <li><a href="#/decision-pack" data-close-all>${esc(t('decisionPack'))}</a></li>
             <li><a href="#/migration-audit" data-close-all>CSV &amp; 301 Audit</a></li>
           </ul>
         </div>
@@ -911,11 +931,12 @@
           <a href="#/legal/privacy">${esc(t('privacy'))}</a>
         </div>
         <div class="ff-footer-col">
+          <a href="#/finder">${esc(t('finder'))}</a>
           <a href="#/gallery">${esc(t('gallery'))}</a>
           <a href="#/guides">${esc(t('guides'))}</a>
           <a href="#/stockists">${esc(t('stockists'))}</a>
           <a href="#/contact">${esc(t('contact'))}</a>
-          <a href="#/migration-audit" class="ff-footer-muted">CSV &amp; 301 Audit</a>
+          <a href="#/decision-pack" class="ff-footer-muted">${esc(t('decisionPack'))}</a>
         </div>
         <div class="ff-footer-col" style="align-items:flex-end;">
           <select class="ff-lang-select" data-lang-select aria-label="Language">${langOptionsHTML()}</select>
@@ -986,8 +1007,9 @@
             <div class="compat-chips">
               ${items.map((p) => `<a href="#/product/${encodeURIComponent(p.handle)}" class="chip">${esc(p.title.replace('Winnerwell ', ''))}</a>`).join('')}
             </div>
-            <div style="margin-top:22px;">
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;">
               <a href="#/shop?pipe=${active}" class="pill-btn pill-btn-dark">${esc(t('filterBtn'))} ${spec.mm} <span class="pill-arrow">→</span></a>
+              <a href="#/finder" class="pill-btn">${esc(t('finder'))} <span class="pill-arrow">→</span></a>
             </div>
           </div>
         </div>
@@ -1157,9 +1179,17 @@
       .filter((x) => x.family_group === p.family_group && x.size_badge && x.sku !== p.sku)
       .concat(p.size_badge ? [p] : [])
       .sort((a, b) => ['S', 'M', 'L', 'XL', 'S→M'].indexOf(a.size_badge) - ['S', 'M', 'L', 'XL', 'S→M'].indexOf(b.size_badge));
-    const related = state.catalog.products
-      .filter((x) => x.in_stock && x.sku !== p.sku && (x.collection === p.collection || (p.pipe_code && x.pipe_code === p.pipe_code)))
-      .slice(0, 3);
+    const smartPriority = p.collection === 'houtkachels'
+      ? ['910311', '910452', '941003', '910301', '910396', '910362', '910397']
+      : [];
+    const smartItems = smartPriority
+      .map((s) => state.catalog.products.find((x) => x.sku === s && x.in_stock && x.sku !== p.sku))
+      .filter(Boolean);
+    const related = smartItems.length
+      ? smartItems.slice(0, 3)
+      : state.catalog.products
+          .filter((x) => x.in_stock && x.sku !== p.sku && (x.collection === p.collection || (p.pipe_code && x.pipe_code === p.pipe_code)))
+          .slice(0, 3);
 
     return `
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -1426,6 +1456,121 @@
       </section>`;
   };
 
+  const buildFinderKit = () => {
+    const bySku = (s) => state.catalog.products.find((p) => p.sku === s);
+    let skus = [];
+    if (state.finderSize === '53mm') {
+      skus =
+        state.finderPriority === 'ultralight'
+          ? ['910223-82', '910396', '910397', '941003']
+          : state.finderPriority === 'cook'
+          ? ['910234', '910301', '910311', '910434', '941003']
+          : ['910234', '910396', '910397', '910311', '941003'];
+    } else if (state.finderSize === '63mm') {
+      skus = ['910207', '910363', '910311', '910434', '941003'];
+    } else {
+      skus = ['910201', '910362', '910452', '910315', '941003'];
+    }
+    return skus.map(bySku).filter(Boolean);
+  };
+
+  const renderFinder = () => {
+    const kit = buildFinderKit();
+    const inStockKit = kit.filter((x) => x.in_stock);
+    const total = inStockKit.reduce((s, x) => s + x.price, 0);
+    return `
+      <section class="page-section">
+        <div class="section-head-ff" style="margin-bottom:16px;">
+          <h1 class="section-title-ff">${esc(t('finder'))}</h1>
+          <span class="mono-sm" style="color:var(--muted);">3-Step Setup</span>
+        </div>
+
+        <div class="mono-sm" style="color:var(--muted);margin-bottom:10px;">01 / Shelter size &amp; flue diameter</div>
+        <div class="finder-grid">
+          <button type="button" class="finder-option ${state.finderSize === '53mm' ? 'is-active' : ''}" data-finder-size="53mm">
+            <strong>Compact 1–2p</strong><span>Ø 53 mm / 2.1" — Small (S) · In stock</span>
+          </button>
+          <button type="button" class="finder-option ${state.finderSize === '63mm' ? 'is-active' : ''}" data-finder-size="63mm">
+            <strong>Sibley Bell 300–450</strong><span>Ø 63 mm / 2.5" — Medium (M)</span>
+          </button>
+          <button type="button" class="finder-option ${state.finderSize === '89mm' ? 'is-active' : ''}" data-finder-size="89mm">
+            <strong>Sibley 500–600 / Cabin</strong><span>Ø 89 mm / 3.5" — Large (L)</span>
+          </button>
+        </div>
+
+        <div class="mono-sm" style="color:var(--muted);margin-bottom:10px;">02 / Primary use</div>
+        <div class="finder-grid">
+          <button type="button" class="finder-option ${state.finderPriority === 'heat' ? 'is-active' : ''}" data-finder-prio="heat">
+            <strong>All-Round Heating</strong><span>Balanced airflow &amp; roof protection</span>
+          </button>
+          <button type="button" class="finder-option ${state.finderPriority === 'cook' ? 'is-active' : ''}" data-finder-prio="cook">
+            <strong>Cooking &amp; Comfort</strong><span>Includes water tank &amp; percolator</span>
+          </button>
+          <button type="button" class="finder-option ${state.finderPriority === 'ultralight' ? 'is-active' : ''}" data-finder-prio="ultralight">
+            <strong>Ultralight Backpack</strong><span>Minimal pack weight &amp; flat-pack</span>
+          </button>
+        </div>
+
+        <div class="mono-sm" style="color:var(--muted);margin:28px 0 14px;">03 / Recommended kit (${inStockKit.length} in stock / ${kit.length} items)</div>
+        <div class="ff-product-grid">${kit.map((p) => ffCardHTML(p)).join('')}</div>
+
+        <div class="finder-kit-bar">
+          <div>
+            <div class="mono-sm" style="color:var(--muted);margin-bottom:4px;">In-stock bundle total (${inStockKit.length} SKU)</div>
+            <strong style="font-size:22px;font-variant-numeric:tabular-nums;">${fmtEUR(total)}</strong>
+          </div>
+          <button type="button" class="btn btn-primary" data-add-kit="${inStockKit.map((x) => x.sku).join(',')}" ${inStockKit.length === 0 ? 'disabled' : ''}>
+            ${esc(t('addKit'))} (${inStockKit.length}) →
+          </button>
+        </div>
+      </section>`;
+  };
+
+  const renderDecisionPack = () => `
+    <section class="page-section">
+      <div class="section-head-ff">
+        <h1 class="section-title-ff">${esc(t('decisionPack'))}</h1>
+        <span class="mono-sm" style="color:var(--muted);">CanvasCamp BV · Executive Summary</span>
+      </div>
+      <div class="pipe-tabs" style="margin-bottom:36px;">
+        <div class="pipe-tab"><span class="pipe-tab-mm">53 / 160</span><span class="pipe-tab-sub">Active / total valid SKUs (53/53 preview photos)</span></div>
+        <div class="pipe-tab"><span class="pipe-tab-mm">93 / 93</span><span class="pipe-tab-sub">100% exact 1-to-1 product 301 redirects</span></div>
+        <div class="pipe-tab"><span class="pipe-tab-mm">4 Lang</span><span class="pipe-tab-sub">NL / FR / EN / DE + 1,440 Translate &amp; Adapt rows</span></div>
+      </div>
+
+      <h2 class="section-title-ff" style="font-size:22px;margin-bottom:8px;">Exact Online Integration</h2>
+      <div class="dp-table-wrap">
+        <table class="dp-table">
+          <thead><tr><th>Option</th><th>Connector</th><th>Scope</th><th>Est. Cost</th><th>Timeline</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A. Recommended</strong></td><td>Combidesk / xCore</td><td>Stock sync (Exact → Shopify), orders &amp; invoices</td><td>€29–€79 / mo</td><td>1–2 days</td></tr>
+            <tr><td>B. Custom API</td><td>Direct REST middleware</td><td>Multi-warehouse &amp; bundle BOM explosion</td><td>Dev time</td><td>1–2 weeks</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title-ff" style="font-size:22px;margin-bottom:8px;">B2B + Peppol E-Invoicing</h2>
+      <div class="dp-table-wrap">
+        <table class="dp-table">
+          <thead><tr><th>Path</th><th>Best For</th><th>Features</th><th>Est. Cost</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Phase 1 (Recommended)</strong></td><td>Shopify Grow/Advanced + B2B App</td><td>Wholesale price lists, VIES EU VAT, <strong>Peppol via Exact Online</strong></td><td>€39–€164 / mo</td></tr>
+            <tr><td>Phase 2 (Scale)</td><td>Shopify Plus B2B</td><td>Native Company Profiles, Net 30/60, multi-catalogs</td><td>€2,300+ / mo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title-ff" style="font-size:22px;margin-bottom:12px;">Open Decisions for Tuesday 29/12</h2>
+      <div class="legal-prose">
+        <ol>
+          <li><strong>Free shipping threshold:</strong> legacy <code>€75 NL / €100 BE</code> vs. unified <code>€150 Benelux</code>.</li>
+          <li><strong>Connector choice:</strong> Combidesk vs. xCore for Exact Online stock + order sync.</li>
+          <li><strong>Catalog sign-off:</strong> 47-row <code>winnerwell_koen_action_sheet.csv</code> (missing SKU <code>WW-REVIEW-BBQ-RVS</code>, placeholder <code>0,100 kg</code> weights, final studio photo approvals).</li>
+          <li><strong>Go-live translations:</strong> review <code>winnerwell_translations_shopify.csv</code> (1,440 FR/EN/DE draft rows) + FR/EN/DE legal pages.</li>
+        </ol>
+      </div>
+    </section>`;
+
   const renderAudit = () => {
     const s = state.catalog.summary;
     return `
@@ -1470,6 +1615,8 @@
     else if (path === '/shop' || path.startsWith('/collection/')) app.innerHTML = renderCollection();
     else if (path.startsWith('/product/')) app.innerHTML = renderProduct(path.replace('/product/', ''));
     else if (path === '/guides') app.innerHTML = renderGuides();
+    else if (path === '/finder') app.innerHTML = renderFinder();
+    else if (path === '/decision-pack') app.innerHTML = renderDecisionPack();
     else if (path === '/gallery') app.innerHTML = renderGallery();
     else if (path === '/stockists') app.innerHTML = renderStockists();
     else if (path === '/contact') app.innerHTML = renderContact();
@@ -1531,6 +1678,34 @@
         qs('#readerBody').innerHTML = `<img src="${g.img}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:20px;"><h2 style="margin:0 0 14px;font-size:24px;font-weight:600;color:var(--ink);">${esc(g.title[state.lang])}</h2>${g.body[state.lang]}`;
         openOverlayEl('#readerModal');
       }
+      return;
+    }
+    const fs = e.target.closest('[data-finder-size]');
+    if (fs) {
+      state.finderSize = fs.dataset.finderSize;
+      render();
+      return;
+    }
+    const fp = e.target.closest('[data-finder-prio]');
+    if (fp) {
+      state.finderPriority = fp.dataset.finderPrio;
+      render();
+      return;
+    }
+    const ak = e.target.closest('[data-add-kit]');
+    if (ak) {
+      const skus = ak.dataset.addKit.split(',').filter(Boolean);
+      skus.forEach((sku) => {
+        const p = state.catalog.products.find((x) => x.sku === sku);
+        if (!p || !p.in_stock) return;
+        const ex = state.cart.find((c) => c.sku === sku);
+        if (ex) ex.qty = Math.min(Math.max(1, p.stock_qty), ex.qty + 1);
+        else state.cart.push({ sku, qty: 1 });
+      });
+      saveCart();
+      renderCart();
+      showToast(t('kitAddedToast').replace('{n}', skus.length));
+      openOverlayEl('#cartDrawer');
       return;
     }
     const gf = e.target.closest('[data-gallery-filter]');
@@ -1666,7 +1841,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
 
-  fetch('./data/catalog.json?v=8')
+  fetch('./data/catalog.json?v=9')
     .then((r) => r.json())
     .then((data) => {
       state.catalog = data;
