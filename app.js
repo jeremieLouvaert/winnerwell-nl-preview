@@ -987,7 +987,9 @@
       </section>
 
       <section class="ff-spotlight">
-        <div></div>
+        <div style="width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--surface);">
+          <img src="./assets/editorial/spotlight_flame.jpg" alt="Winnerwell 304 stainless steel tent wood stove with warm amber flame at dusk inside a bell tent" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
         <div class="ff-spotlight-box">
           <div class="ff-spotlight-label">${esc(t('spotlightLabel'))}</div>
           <p class="ff-spotlight-copy">${esc(t('spotlightCopy'))}</p>
@@ -1496,7 +1498,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
 
-  fetch('./data/catalog.json?v=6')
+  fetch('./data/catalog.json?v=7')
     .then((r) => r.json())
     .then((data) => {
       state.catalog = data;
