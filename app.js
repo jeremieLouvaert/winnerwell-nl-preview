@@ -61,6 +61,15 @@
     },
   };
 
+  const COLLECTION_CHIPS = {
+    houtkachels: { nl: 'Kachels', fr: 'Poêles', en: 'Stoves', de: 'Öfen' },
+    'pijpen-warmtebescherming': { nl: 'Pijpen', fr: 'Conduits', en: 'Flue Pipes', de: 'Ofenrohre' },
+    'koken-bbq-vuurschalen': { nl: 'Koken & BBQ', fr: 'Cuisine & BBQ', en: 'Cooking & BBQ', de: 'Kochen & BBQ' },
+    'tassen-matten-flashing': { nl: 'Tassen & Flashing', fr: 'Sacs & Flashing', en: 'Bags & Flashing', de: 'Taschen & Flashing' },
+    'reserveonderdelen-glas': { nl: 'Reserveonderdelen', fr: 'Pièces & Vitres', en: 'Spare Parts', de: 'Ersatzteile' },
+    'accessoires-onderhoud': { nl: 'Accessoires', fr: 'Accessoires', en: 'Accessories', de: 'Zubehör' },
+  };
+
   const ARROW_SVG = `<span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/><polyline points="6.5,2.5 10,6 6.5,9.5"/></svg></span>`;
 
   const I18N = {
@@ -554,6 +563,7 @@
 
   const t = (k) => I18N[state.lang]?.[k] ?? I18N.nl[k] ?? k;
   const colTitle = (handle) => COLLECTION_TITLES[handle]?.[state.lang] || handle;
+  const colChip = (handle) => COLLECTION_CHIPS[handle]?.[state.lang] || colTitle(handle);
   const compatText = (p) => {
     if (state.lang === 'en') return p.compat_en;
     if (state.lang === 'fr') {
@@ -581,7 +591,24 @@
     if (!SUPPORTED_LANGS.includes(lang)) return;
     state.lang = lang;
     localStorage.setItem('ww_lang', lang);
+    // Strip stale ?lang= in hash so re-renders never revert
+    const raw = location.hash || '#/';
+    const [path, query] = raw.split('?');
+    if (query && query.includes('lang=')) {
+      const p = new URLSearchParams(query);
+      p.delete('lang');
+      const next = p.toString() ? `${path}?${p.toString()}` : path;
+      history.replaceState(null, '', next);
+    }
     render();
+  };
+
+  const syncHashPipe = (pipe) => {
+    const raw = (location.hash || '#/shop').replace(/^#/, '');
+    const [path] = raw.split('?');
+    const base = path === '/shop' || path.startsWith('/collection/') ? path : '/shop';
+    const next = pipe && pipe !== 'all' ? `#${base}?pipe=${encodeURIComponent(pipe)}` : `#${base}`;
+    history.replaceState(null, '', next);
   };
 
   let toastTimer;
@@ -803,11 +830,13 @@
       : '';
     return `
       <article class="ff-card">
-        <a href="#/product/${encodeURIComponent(p.handle)}" class="ff-card-media">
-          ${p.image_main ? `<img src="${esc(p.image_main)}" alt="${esc(p.title)}" ${opts.eager ? '' : 'loading="lazy"'}>` : blueprintHTML(p.sku)}
+        <div class="ff-card-media">
+          <a href="#/product/${encodeURIComponent(p.handle)}" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;">
+            ${p.image_main ? `<img src="${esc(p.image_main)}" alt="${esc(p.title)}" ${opts.eager ? '' : 'loading="lazy"'}>` : blueprintHTML(p.sku)}
+          </a>
           ${isSale ? `<span class="ff-card-circle-sale">${Math.round((1 - p.price / p.compare_at_price) * 100)}%</span>` : ''}
           ${p.in_stock ? `<button type="button" class="ff-quick-add" data-quick-add="${esc(p.sku)}">+ ${esc(t('addToBag'))}</button>` : ''}
-        </a>
+        </div>
         <div class="ff-card-meta">
           <h3 class="ff-card-title"><a href="#/product/${encodeURIComponent(p.handle)}">${esc(p.title.replace('Winnerwell ', ''))}</a></h3>
           ${flag}
@@ -979,7 +1008,7 @@
               .map(
                 (c) => `
               <button type="button" class="chip ${f.collection === c.handle ? 'is-active' : ''}" data-filter-col="${c.handle}">
-                ${esc(colTitle(c.handle).split(',')[0].split('&')[0].trim())}
+                ${esc(colChip(c.handle))}
               </button>`
               )
               .join('')}
@@ -1070,7 +1099,7 @@
               <span class="qty-val" id="pdpQtyVal">1</span>
               <button type="button" class="qty-btn" id="pdpQtyInc">+</button>
             </div>
-            <button type="button" class="btn btn-primary" id="pdpAddBtn" data-sku="${esc(p.sku)}" ${!p.in_stock ? 'disabled' : ''}>
+            <button type="button" class="btn btn-primary" id="pdpAddBtn" data-sku="${esc(p.sku)}" data-max-qty="${Math.max(1, p.stock_qty)}" ${!p.in_stock ? 'disabled' : ''}>
               ${p.in_stock ? `${esc(t('addToBag'))} — ${fmtEUR(p.price)}` : esc(t('soldOut'))}
             </button>
           </div>
@@ -1199,23 +1228,31 @@
 
   const render = () => {
     if (!state.catalog) return;
-    renderShell();
     const raw = (location.hash || '#/').replace(/^#/, '');
     const [path, query] = raw.split('?');
     const params = new URLSearchParams(query || '');
-    if (params.get('pipe')) state.filters.pipe = params.get('pipe');
+
+    // Sync ?lang= only if present in hash
     if (params.get('lang') && SUPPORTED_LANGS.includes(params.get('lang'))) {
       state.lang = params.get('lang');
       localStorage.setItem('ww_lang', state.lang);
-      renderShell();
     }
+
+    renderShell();
+
+    // Sync collection + pipe state deterministically from URL route
+    if (path === '/shop') {
+      state.filters.collection = 'all';
+      state.filters.pipe = params.get('pipe') || 'all';
+    } else if (path.startsWith('/collection/')) {
+      state.filters.collection = path.replace('/collection/', '');
+      state.filters.pipe = params.get('pipe') || 'all';
+    }
+
     const app = qs('#app');
     if (path === '/' || path === '') app.innerHTML = renderHome();
-    else if (path === '/shop') app.innerHTML = renderCollection();
-    else if (path.startsWith('/collection/')) {
-      state.filters.collection = path.replace('/collection/', '');
-      app.innerHTML = renderCollection();
-    } else if (path.startsWith('/product/')) app.innerHTML = renderProduct(path.replace('/product/', ''));
+    else if (path === '/shop' || path.startsWith('/collection/')) app.innerHTML = renderCollection();
+    else if (path.startsWith('/product/')) app.innerHTML = renderProduct(path.replace('/product/', ''));
     else if (path === '/guides') app.innerHTML = renderGuides();
     else if (path === '/stockists') app.innerHTML = renderStockists();
     else if (path === '/contact') app.innerHTML = renderContact();
@@ -1243,7 +1280,11 @@
     }
     const cb = e.target.closest('[data-filter-col]');
     if (cb) {
-      state.filters.collection = cb.dataset.filterCol;
+      const col = cb.dataset.filterCol;
+      state.filters.collection = col;
+      const base = col === 'all' ? '#/shop' : `#/collection/${col}`;
+      const next = state.filters.pipe && state.filters.pipe !== 'all' ? `${base}?pipe=${encodeURIComponent(state.filters.pipe)}` : base;
+      history.replaceState(null, '', next);
       render();
       return;
     }
@@ -1289,13 +1330,15 @@
     }
     if (e.target.closest('#resetFiltersBtn')) {
       state.filters = { collection: 'all', pipe: 'all', includeDrafts: false, sort: 'featured' };
+      history.replaceState(null, '', '#/shop');
       render();
     } else if (e.target.closest('#pdpQtyDec')) {
       const el = qs('#pdpQtyVal');
       el.textContent = Math.max(1, Number(el.textContent) - 1);
     } else if (e.target.closest('#pdpQtyInc')) {
       const el = qs('#pdpQtyVal');
-      el.textContent = Number(el.textContent) + 1;
+      const maxQty = Number(qs('#pdpAddBtn')?.dataset.maxQty) || 99;
+      el.textContent = Math.min(maxQty, Number(el.textContent) + 1);
     } else if (e.target.closest('#pdpAddBtn')) {
       addToCart(e.target.closest('#pdpAddBtn').dataset.sku, Number(qs('#pdpQtyVal')?.textContent) || 1);
     } else if (e.target.closest('#checkoutBtn')) {
@@ -1309,6 +1352,7 @@
       setLang(e.target.value);
     } else if (e.target.id === 'pipeFilterSelect') {
       state.filters.pipe = e.target.value;
+      syncHashPipe(e.target.value);
       render();
     } else if (e.target.id === 'sortSelect') {
       state.filters.sort = e.target.value;
