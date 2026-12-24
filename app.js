@@ -748,7 +748,10 @@
         </div>
       </div>
       <div class="menu-drawer-foot">
-        <span style="font-size:12px;color:var(--muted);">${esc(ENTITY.name)} · ${esc(ENTITY.addressByLang[state.lang])} · ${esc(ENTITY.vat)}</span>
+        <a href="https://www.canvascamp.com" target="_blank" rel="noopener" class="cc-mark-link" aria-label="CanvasCamp BV">
+          <img src="./assets/canvascamp-symbol.svg" alt="CanvasCamp" class="cc-symbol cc-symbol-lg">
+          <span style="font-size:12px;color:var(--muted);">${esc(ENTITY.name)} · ${esc(ENTITY.addressByLang[state.lang])} · ${esc(ENTITY.vat)}</span>
+        </a>
         <select class="ff-lang-select" data-lang-select aria-label="Language">${langOptionsHTML()}</select>
       </div>`;
 
@@ -764,7 +767,10 @@
     qs('#siteFooter').innerHTML = `
       <div class="ff-footer-grid">
         <div class="ff-footer-col">
-          <span><strong>© 2026 Winnerwell<sup>®</sup></strong></span>
+          <a href="https://www.canvascamp.com" target="_blank" rel="noopener" class="cc-mark-link cc-footer-lockup" aria-label="CanvasCamp BV">
+            <img src="./assets/canvascamp-symbol.svg" alt="CanvasCamp" class="cc-symbol">
+            <strong>© 2026 Winnerwell<sup>®</sup></strong>
+          </a>
           <span class="ff-footer-muted">${esc(ENTITY.name)} · ${esc(ENTITY.vat)}</span>
           <span class="ff-footer-muted">${esc(ENTITY.addressByLang[state.lang])}</span>
         </div>
