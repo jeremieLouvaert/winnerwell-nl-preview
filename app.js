@@ -97,6 +97,7 @@
       terms: 'Algemene Voorwaarden',
       privacy: 'Privacyverklaring',
       returns: 'Retourneren & Herroeping',
+      shipping: 'Levering & Verzending',
       guides: 'Gidsen',
       stockists: 'Dealers',
       contact: 'Contact',
@@ -156,7 +157,8 @@
       sendBtn: 'Verstuur bericht →',
       msgSent: 'Bedankt — bericht lokaal gevalideerd.',
       legalFallbackNote: 'De officiële juridische tekst is momenteel beschikbaar in het Nederlands (leidend volgens artikel 18).',
-      returnsHtml: '<h3>Herroepingsrecht &amp; Retourneren (14 dagen)</h3><p>Consumenten kunnen binnen <strong>14 dagen</strong> na ontvangst zonder opgave van redenen herroepen via <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> of +32 9 352 01 01. Retouradres: CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, België.</p>',
+      returnsHtml: '<h3>Herroepingsrecht &amp; Retourneren (14 dagen)</h3><p>Consumenten kunnen binnen <strong>14 dagen</strong> na fysieke ontvangst zonder opgave van redenen de overeenkomst herroepen via <strong>CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, België</strong>, <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> of +32 9 352 01 01. Terugbetaling volgt binnen 14 dagen via hetzelfde betaalmiddel. De verzendkosten voor retournering zijn voor eigen rekening.</p><h4>Modelformulier voor herroeping</h4><p><em>(Alleen invullen en terugzenden als u de overeenkomst wilt herroepen.)</em></p><ul><li><strong>Aan:</strong> CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, België — info@canvascamp.com</li><li>Ik/Wij* deel/delen* u hierbij mede dat ik/wij* onze overeenkomst betreffende de verkoop van de volgende goederen herroep/herroepen*: _______________</li><li>Besteld op* / Ontvangen op*: _______________</li><li>Naam/Namen consument(en): _______________</li><li>Adres consument(en): _______________</li><li>Handtekening (alleen op papier): _______________</li></ul><p><small>(*) Doorhalen wat niet van toepassing is.</small></p>',
+      shippingHtml: '<div style="padding:12px 16px;background:var(--surface);margin-bottom:22px;font-size:12.5px;"><strong>Concept voor afstemming (29/12):</strong> definitieve verzenddrempels (oude site €75 NL / €100 BE vs. Benelux €150) worden na Kerstmis bevestigd.</div><h3>Levering &amp; verzendkosten</h3><p>Bestellingen worden van <strong>maandag t/m vrijdag</strong> verwerkt en verzonden met <strong>Track &amp; Trace</strong> (doorgaans volgende werkdag in NL via PostNL, niet op zaterdag).</p><ul><li><strong>Huidige winkelwagen-drempel (preview):</strong> gratis verzending vanaf €150 binnen de Benelux.</li><li><strong>Oude winnerwellstove.nl tarieven (ter referentie):</strong> NL gratis boven €75 (anders €4,95) · BE gratis boven €100 (anders €7,95).</li></ul><h3>Betaalmethoden</h3><ul><li><strong>Nederland:</strong> iDEAL, creditcard, vooraf overmaken (SEPA)</li><li><strong>België:</strong> Bancontact, creditcard, vooraf overmaken (SEPA)</li><li><strong>IBAN CanvasCamp BV:</strong> BE10 0016 0186 8104</li></ul>',
       productNotFound: 'Product niet gevonden',
       filterBtn: 'Filter',
       home: 'Home',
@@ -188,6 +190,7 @@
       terms: 'Conditions générales',
       privacy: 'Politique de confidentialité',
       returns: 'Retours & Rétractation',
+      shipping: 'Livraison & Frais de port',
       guides: 'Guides',
       stockists: 'Revendeurs',
       contact: 'Contact',
@@ -247,7 +250,8 @@
       sendBtn: 'Envoyer →',
       msgSent: 'Merci — message validé localement.',
       legalFallbackNote: 'Le texte juridique officiel est actuellement disponible en néerlandais (la version néerlandaise prévaut selon l’article 18).',
-      returnsHtml: '<h3>Droit de rétractation &amp; Retours (14 jours)</h3><p>Les consommateurs peuvent se rétracter dans un délai de <strong>14 jours</strong> après réception sans motif via <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> ou +32 9 352 01 01. Adresse de retour : CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgique.</p>',
+      returnsHtml: '<h3>Droit de rétractation &amp; Retours (14 jours)</h3><p>Les consommateurs peuvent se rétracter dans un délai de <strong>14 jours</strong> après réception sans motif via <strong>CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgique</strong>, <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> ou +32 9 352 01 01. Les frais de retour sont à la charge du client.</p><h4>Modèle de formulaire de rétractation</h4><ul><li><strong>À l’attention de :</strong> CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgique — info@canvascamp.com</li><li>Je/Nous* notifie/notifions* ma/notre* rétractation du contrat portant sur la vente du bien suivant : _______________</li><li>Commandé le* / Reçu le* : _______________</li><li>Nom et adresse du consommateur : _______________</li></ul>',
+      shippingHtml: '<div style="padding:12px 16px;background:var(--surface);margin-bottom:22px;font-size:12.5px;"><strong>Projet à confirmer (29/12) :</strong> les seuils définitifs de livraison gratuite seront validés après Noël.</div><h3>Livraison &amp; frais de port</h3><p>Expédition du <strong>lundi au vendredi</strong> avec suivi <strong>Track &amp; Trace</strong>.</p><ul><li><strong>Seuil actuel (aperçu) :</strong> livraison gratuite dès 150 € au Benelux.</li><li><strong>Anciens tarifs winnerwellstove.nl (référence) :</strong> NL gratuit &gt; 75 € (4,95 €) · BE gratuit &gt; 100 € (7,95 €).</li></ul><h3>Paiements</h3><ul><li>Bancontact, iDEAL, carte bancaire, virement SEPA (IBAN : BE10 0016 0186 8104)</li></ul>',
       productNotFound: 'Produit introuvable',
       filterBtn: 'Filtrer',
       home: 'Accueil',
@@ -279,6 +283,7 @@
       terms: 'Terms & Conditions',
       privacy: 'Privacy Policy',
       returns: 'Shipping & Returns',
+      shipping: 'Delivery & Shipping',
       guides: 'Guides',
       stockists: 'Stockists',
       contact: 'Contact',
@@ -338,7 +343,8 @@
       sendBtn: 'Send message →',
       msgSent: 'Thank you — message validated locally.',
       legalFallbackNote: 'The official legal text is currently provided in Dutch (the Dutch version prevails under Article 18).',
-      returnsHtml: '<h3>Right of Withdrawal &amp; Returns (14 days)</h3><p>Consumers may withdraw within <strong>14 days</strong> of delivery without giving a reason via <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> or +32 9 352 01 01. Return address: CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgium.</p>',
+      returnsHtml: '<h3>Right of Withdrawal &amp; Returns (14 days)</h3><p>Consumers may withdraw within <strong>14 days</strong> of delivery without giving a reason via <strong>CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgium</strong>, <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> or +32 9 352 01 01. Return shipping costs are borne by the buyer.</p><h4>Model Withdrawal Form</h4><ul><li><strong>To:</strong> CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgium — info@canvascamp.com</li><li>I/We* hereby give notice that I/We* withdraw from my/our* contract of sale for the following goods: _______________</li><li>Ordered on* / Received on*: _______________</li><li>Name &amp; address of consumer(s): _______________</li></ul>',
+      shippingHtml: '<div style="padding:12px 16px;background:var(--surface);margin-bottom:22px;font-size:12.5px;"><strong>Draft for review (29/12):</strong> final shipping thresholds (legacy €75 NL / €100 BE vs. €150 Benelux) will be confirmed after Christmas.</div><h3>Delivery &amp; shipping costs</h3><p>Orders ship <strong>Monday–Friday</strong> with <strong>Track &amp; Trace</strong>.</p><ul><li><strong>Current preview threshold:</strong> free Benelux shipping over €150.</li><li><strong>Legacy winnerwellstove.nl rates (reference):</strong> NL free over €75 (€4.95 below) · BE free over €100 (€7.95 below).</li></ul><h3>Payment methods</h3><ul><li>iDEAL (NL), Bancontact (BE), credit card, SEPA bank transfer (IBAN: BE10 0016 0186 8104)</li></ul>',
       productNotFound: 'Product not found',
       filterBtn: 'Filter',
       home: 'Home',
@@ -370,6 +376,7 @@
       terms: 'AGB',
       privacy: 'Datenschutzerklärung',
       returns: 'Widerruf & Rückgabe',
+      shipping: 'Lieferung & Versand',
       guides: 'Ratgeber',
       stockists: 'Händler',
       contact: 'Kontakt',
@@ -429,7 +436,8 @@
       sendBtn: 'Nachricht senden →',
       msgSent: 'Vielen Dank — Nachricht lokal validiert.',
       legalFallbackNote: 'Der rechtsverbindliche Originaltext ist derzeit auf Niederländisch hinterlegt (maßgeblich gemäß Artikel 18).',
-      returnsHtml: '<h3>Widerrufsrecht &amp; Rückgabe (14 Tage)</h3><p>Verbraucher können den Vertrag innerhalb von <strong>14 Tagen</strong> nach Erhalt ohne Angabe von Gründen per E-Mail an <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> oder +32 9 352 01 01 widerrufen. Rücksendeadresse: CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgien.</p>',
+      returnsHtml: '<h3>Widerrufsrecht &amp; Rückgabe (14 Tage)</h3><p>Verbraucher können innerhalb von <strong>14 Tagen</strong> nach Erhalt ohne Angabe von Gründen per E-Mail an <a href="mailto:info@canvascamp.com">info@canvascamp.com</a>, telefonisch unter +32 9 352 01 01 oder schriftlich an <strong>CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgien</strong> widerrufen. Rücksendekosten trägt der Käufer.</p><h4>Muster-Widerrufsformular</h4><ul><li><strong>An:</strong> CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgien — info@canvascamp.com</li><li>Hiermit widerrufe(n) ich/wir* den abgeschlossenen Vertrag über den Kauf der folgenden Waren: _______________</li><li>Bestellt am* / Erhalten am*: _______________</li><li>Name &amp; Anschrift des/der Verbraucher(s): _______________</li></ul>',
+      shippingHtml: '<div style="padding:12px 16px;background:var(--surface);margin-bottom:22px;font-size:12.5px;"><strong>Entwurf zur Abstimmung (29/12):</strong> endgültige Versandgrenzen werden nach Weihnachten bestätigt.</div><h3>Lieferung &amp; Versandkosten</h3><p>Versand von <strong>Montag bis Freitag</strong> mit <strong>Track &amp; Trace</strong>.</p><ul><li><strong>Aktuelle Vorschau-Schwelle:</strong> kostenloser Benelux-Versand ab 150 €.</li><li><strong>Bisherige winnerwellstove.nl-Tarife (Referenz):</strong> NL frei ab 75 € (4,95 €) · BE frei ab 100 € (7,95 €).</li></ul><h3>Zahlungsarten</h3><ul><li>iDEAL (NL), Bancontact (BE), Kreditkarte, SEPA-Überweisung (IBAN: BE10 0016 0186 8104)</li></ul>',
       productNotFound: 'Produkt nicht gefunden',
       filterBtn: 'Filtern',
       home: 'Start',
@@ -541,6 +549,33 @@
     },
   };
 
+  const FAQ_ITEMS = [
+    { cat: 'usage', q: 'Voor welk gebruik zijn de Winnerwell kachels geschikt?', a: 'Voor recreatief gebruik in een tent, voortent of andere goed geventileerde ruimte. Niet geschikt voor residentieel gebruik.' },
+    { cat: 'usage', q: 'Hoe ver moet de kachel van het tentdoek staan?', a: 'Minimaal <strong>60 cm</strong> tussen het doek en de achterkant/zijkanten van de kachel, en minimaal 60 cm tussen de kachel en de doorvoer. Gebruik altijd een flashing kit in combinatie met een dubbel- of driedubbelwandige pijp.' },
+    { cat: 'usage', q: 'Hoe hoog moet de kachelpijp boven de tent uitsteken?', a: 'Wij adviseren dat de vonkenvanger minimaal <strong>50 cm boven de tent</strong> uitsteekt. Gebruik extra pijpdelen (lang of kort) om de doorvoer op de juiste hoogte te laten uitkomen.' },
+    { cat: 'usage', q: 'Wat is het vermogen en welke brandstof gebruik ik?', a: 'Circa <strong>3,5 kWh per 1 kg droog hout</strong> (indicatief bij efficiënte verbranding). Stook uitsluitend droog, onbehandeld hout. Vermijd paraffineblokken, turf en geperste bruinkoolblokken.' },
+    { cat: 'usage', q: 'Hoe maak ik de kachel het schoonst aan?', a: 'Via de <strong>Top-Down methode</strong> met aanmaakblokjes of berkenschors (van dode bomen). Vermijd (kranten)papier: dat kan omhoog dwarrelen en het tentdoek beschadigen.' },
+    { cat: 'usage', q: 'Kan ik op de kachel koken?', a: 'Zeker — alle pannen en ketels met een vlakke bodem kunnen op de kookplaat gebruikt worden.' },
+    { cat: 'install', q: 'Op welke ondergrond plaats ik de kachel?', a: 'Plaats de kachel stabiel en recht, nooit rechtstreeks op het grondzeil. Gebruik altijd een <strong>brandwerende mat</strong>. Bij de Woodlander-serie kunnen de poten verankerd worden met haringen.' },
+    { cat: 'install', q: 'Kan ik de kachel direct uit de doos in de tent gebruiken?', a: 'Nee — eerst <strong>buiten schoonstoken</strong>: ontvet de kachel eerst met wat warm water (voorkomt ingebrande vingervlekken), laat drogen, bouw de hitte buiten rustig op tot alle walm weg is, en laat afkoelen.' },
+    { cat: 'safety', q: 'Waar moet ik op letten bij gebruik in een tent?', a: 'Houd slaapzakken/kleding op afstand, vermijd struikelgevaar, reinig de pijp regelmatig, gebruik een brandwerende mat, houd een blusmiddel bij de hand en laat de kachel bij voorkeur niet onbeheerd branden. <em>CanvasCamp BV wijst elke aansprakelijkheid af voor oneigenlijk gebruik.</em>' },
+    { cat: 'safety', q: 'Zijn ventilatie, CO-melder en rookmelder nodig?', a: '<strong>Ventilatie is altijd noodzakelijk.</strong> Een CO-melder wordt sterk aangeraden (<em>better safe than sorry</em>). Bij gebruik ’s nachts of onbeheerd is een rookmelder eveneens verstandig.' },
+    { cat: 'safety', q: 'Kan de kachel branden bij harde wind of met naaldhout?', a: 'Alleen als tent en stormlijnen stevig verankerd zijn — bij twijfel: kachel uit. Vermijd naaldhout (lariks, grove den) vanwege extra vonken en roetaanslag. Extra gaas om de vonkenvanger vergroot risico op dichtroeten.' },
+    { cat: 'safety', q: 'Mag een kachel in een polyester of nylon tent?', a: 'Wees uiterst voorzichtig met polyester/nylon doek en binnententen vanwege smeltrisico door warmte en vonken. Gebruik altijd volledige hittebescherming.' },
+    { cat: 'care', q: 'Hoe onderhoud ik de aslaag, het glas en de pijpdelen?', a: 'Verwijder overtollige as met een Ash Scraper (let op: hete kooltjes kunnen lang blijven gloeien; niet bij groenafval). Maak het glas schoon met een vochtige 3-laags spons en koude witte houtas. Reinig de pijp regelmatig met de passende Pipe Brush (S/M/L).' },
+    { cat: 'care', q: 'Zal de kachel roesten of vervormen?', a: 'Hoogwaardig <strong>304 RVS roest niet</strong>; verkleuring (patina) en lichte thermische vervorming bij hoge hitte of regen zijn normaal en beïnvloeden de werking niet.' },
+    { cat: 'transport', q: 'Hoe vervoer ik de kachel en passen alle onderdelen erin?', a: 'Bij voorkeur in een Winnerwell draagtas (voorkomt roetvlekken in auto of tas). Alle standaard meegeleverde onderdelen passen in de bijbehorende tas, inclusief ruimte voor enkele extra accessoires.' },
+  ];
+
+  const FAQ_CATS = [
+    { id: 'all', nl: 'Alles', fr: 'Tout', en: 'All', de: 'Alle' },
+    { id: 'usage', nl: 'Gebruik', fr: 'Usage', en: 'Usage', de: 'Nutzung' },
+    { id: 'install', nl: 'Installatie', fr: 'Installation', en: 'Installation', de: 'Installation' },
+    { id: 'safety', nl: 'Veiligheid', fr: 'Sécurité', en: 'Safety', de: 'Sicherheit' },
+    { id: 'care', nl: 'Onderhoud', fr: 'Entretien', en: 'Maintenance', de: 'Pflege' },
+    { id: 'transport', nl: 'Vervoer', fr: 'Transport', en: 'Transport', de: 'Transport' },
+  ];
+
   // Detect initial language from ?lang= query param, localStorage, or default 'nl'
   const urlLang = new URLSearchParams(location.search).get('lang')?.toLowerCase();
   const storedLang = localStorage.getItem('ww_lang');
@@ -556,6 +591,7 @@
     cart: JSON.parse(localStorage.getItem('ww_cart') || '[]'),
     filters: { collection: 'all', pipe: 'all', includeDrafts: false, sort: 'featured' },
     activePipeTab: '63mm',
+    faqCat: 'all',
     stockistCountry: 'all',
     stockistService: 'all',
     activeLegal: 'terms',
@@ -803,6 +839,7 @@
         </div>
         <div class="ff-footer-col">
           <a href="#/legal/terms">${esc(t('terms'))}</a>
+          <a href="#/legal/shipping">${esc(t('shipping'))}</a>
           <a href="#/legal/returns">${esc(t('returns'))}</a>
           <a href="#/legal/privacy">${esc(t('privacy'))}</a>
         </div>
@@ -1122,7 +1159,9 @@
       ${related.length ? `<section class="page-section"><div class="section-head-ff"><h2 class="section-title-ff">${esc(t('pairWith'))}</h2></div><div class="ff-product-grid">${related.map((x) => ffCardHTML(x)).join('')}</div></section>` : ''}`;
   };
 
-  const renderGuides = () => `
+  const renderGuides = () => {
+    const filteredFaq = state.faqCat === 'all' ? FAQ_ITEMS : FAQ_ITEMS.filter((f) => f.cat === state.faqCat);
+    return `
     <section class="page-section">
       <div class="section-head-ff"><h1 class="section-title-ff">${esc(t('guides'))}</h1></div>
       <div class="ff-journal-grid">
@@ -1135,7 +1174,30 @@
         ).join('')}
       </div>
     </section>
-    ${pipeSectionHTML()}`;
+    ${pipeSectionHTML()}
+    <section class="page-section">
+      <div class="section-head-ff" style="margin-bottom:14px;">
+        <h2 class="section-title-ff">FAQ (${filteredFaq.length})</h2>
+        <span style="font-size:11.5px;color:var(--muted);">Migrated from winnerwellstove.nl</span>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-group">
+          ${FAQ_CATS.map((c) => `<button type="button" class="chip ${state.faqCat === c.id ? 'is-active' : ''}" data-faq-cat="${c.id}">${esc(c[state.lang])}</button>`).join('')}
+        </div>
+      </div>
+      <div class="accordion-list">
+        ${filteredFaq
+          .map(
+            (f, idx) => `
+          <div class="accordion-item ${idx === 0 ? 'is-open' : ''}">
+            <button type="button" class="accordion-trigger" data-acc-btn aria-expanded="${idx === 0}"><span>${esc(f.q)}</span><span class="accordion-icon"></span></button>
+            <div class="accordion-panel"><div class="accordion-inner"><div class="accordion-content"><p style="margin:0;">${f.a}</p></div></div></div>
+          </div>`
+          )
+          .join('')}
+      </div>
+    </section>`;
+  };
 
   const renderStockists = () => {
     const list = STOCKISTS.filter(
@@ -1173,6 +1235,7 @@
           <dl class="pipe-spec-list">
             <div class="pipe-spec-row"><dt>${esc(t('addrLabel'))}</dt><dd>${esc(ENTITY.addressByLang[state.lang])}</dd></div>
             <div class="pipe-spec-row"><dt>${esc(t('vatLabel'))}</dt><dd class="tabular">${esc(ENTITY.vat)}</dd></div>
+            <div class="pipe-spec-row"><dt>IBAN</dt><dd class="tabular">BE10 0016 0186 8104</dd></div>
             <div class="pipe-spec-row"><dt>${esc(t('emailLabel'))}</dt><dd><a href="mailto:${esc(ENTITY.email)}" style="text-decoration:underline;">${esc(ENTITY.email)}</a></dd></div>
             <div class="pipe-spec-row"><dt>${esc(t('phoneLabel'))}</dt><dd class="tabular">${esc(ENTITY.phone)}</dd></div>
           </dl>
@@ -1189,21 +1252,32 @@
 
   const renderLegal = (tab) => {
     state.activeLegal = tab || 'terms';
-    const note = state.lang !== 'nl' && state.activeLegal !== 'returns' ? `<div style="padding:12px 16px;background:var(--surface);margin-bottom:20px;font-size:12.5px;">${esc(t('legalFallbackNote'))}</div>` : '';
+    const note = state.lang !== 'nl' && (state.activeLegal === 'terms' || state.activeLegal === 'privacy') ? `<div style="padding:12px 16px;background:var(--surface);margin-bottom:20px;font-size:12.5px;">${esc(t('legalFallbackNote'))}</div>` : '';
+    const title =
+      state.activeLegal === 'privacy'
+        ? t('privacy')
+        : state.activeLegal === 'returns'
+        ? t('returns')
+        : state.activeLegal === 'shipping'
+        ? t('shipping')
+        : t('terms');
     const content =
       state.activeLegal === 'privacy'
         ? note + state.catalog.legal.privacy_nl
         : state.activeLegal === 'returns'
         ? t('returnsHtml')
+        : state.activeLegal === 'shipping'
+        ? t('shippingHtml')
         : note + state.catalog.legal.terms_nl;
     return `
       <section class="page-section">
-        <div class="section-head-ff"><h1 class="section-title-ff">${esc(state.activeLegal === 'privacy' ? t('privacy') : state.activeLegal === 'returns' ? t('returns') : t('terms'))}</h1></div>
+        <div class="section-head-ff"><h1 class="section-title-ff">${esc(title)}</h1></div>
         <div class="legal-layout">
           <nav class="legal-nav">
             <a href="#/legal/terms" class="legal-nav-btn ${state.activeLegal === 'terms' ? 'is-active' : ''}">${esc(t('terms'))}</a>
-            <a href="#/legal/privacy" class="legal-nav-btn ${state.activeLegal === 'privacy' ? 'is-active' : ''}">${esc(t('privacy'))}</a>
+            <a href="#/legal/shipping" class="legal-nav-btn ${state.activeLegal === 'shipping' ? 'is-active' : ''}">${esc(t('shipping'))}</a>
             <a href="#/legal/returns" class="legal-nav-btn ${state.activeLegal === 'returns' ? 'is-active' : ''}">${esc(t('returns'))}</a>
+            <a href="#/legal/privacy" class="legal-nav-btn ${state.activeLegal === 'privacy' ? 'is-active' : ''}">${esc(t('privacy'))}</a>
           </nav>
           <div class="legal-prose">${content}</div>
         </div>
@@ -1221,7 +1295,7 @@
           <div class="pipe-tab"><span class="pipe-tab-mm">${s.redirects_count}</span><span class="pipe-tab-sub">${esc(t('auditSubtitleRedir'))}</span></div>
         </div>
         <div class="legal-prose">
-          <p>Languages ready: <strong>NL · FR · EN · DE</strong> (Shopify locales <code>nl.default.json</code>, <code>fr.json</code>, <code>en.json</code>, <code>de.json</code>).</p>
+          <p><strong>Content parity:</strong> 93/93 (100%) exact 1-to-1 product redirects, 46/53 active products with photos, 15 migrated FAQ Q&amp;As across 5 categories, EU Model Withdrawal Form, Delivery &amp; Shipping draft page, and 4 locales (<strong>NL · FR · EN · DE</strong>).</p>
         </div>
       </section>`;
   };
@@ -1314,6 +1388,12 @@
         qs('#readerBody').innerHTML = `<img src="${g.img}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:20px;"><h2 style="margin:0 0 14px;font-size:24px;font-weight:600;color:var(--ink);">${esc(g.title[state.lang])}</h2>${g.body[state.lang]}`;
         openOverlayEl('#readerModal');
       }
+      return;
+    }
+    const fc = e.target.closest('[data-faq-cat]');
+    if (fc) {
+      state.faqCat = fc.dataset.faqCat;
+      render();
       return;
     }
     const sc = e.target.closest('[data-stockist-country]');
