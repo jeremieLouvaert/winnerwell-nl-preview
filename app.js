@@ -99,6 +99,10 @@
       returns: 'Retourneren & Herroeping',
       shipping: 'Levering & Verzending',
       guides: 'Gidsen',
+      gallery: 'Galerij',
+      gallerySub: 'Stills & Film',
+      galleryMotionTitle: 'Beeld & Film Slot (klaar voor MP4/WebM)',
+      galleryMotionDesc: 'Plaats hier een korte, geluidloze lifestyle-loop (bijv. 6–8 s vuurgloed of bewegend gras).',
       stockists: 'Dealers',
       contact: 'Contact',
       collectionsHeading: 'Collecties',
@@ -192,6 +196,10 @@
       returns: 'Retours & Rétractation',
       shipping: 'Livraison & Frais de port',
       guides: 'Guides',
+      gallery: 'Galerie',
+      gallerySub: 'Photos & Vidéos',
+      galleryMotionTitle: 'Emplacement Vidéo (prêt pour MP4/WebM)',
+      galleryMotionDesc: 'Déposez ici une courte boucle muette (ex. 6–8 s de flammes ou d’ambiance de camp).',
       stockists: 'Revendeurs',
       contact: 'Contact',
       collectionsHeading: 'Collections',
@@ -285,6 +293,10 @@
       returns: 'Shipping & Returns',
       shipping: 'Delivery & Shipping',
       guides: 'Guides',
+      gallery: 'Gallery',
+      gallerySub: 'Stills & Motion',
+      galleryMotionTitle: 'Motion Slot (ready for MP4/WebM)',
+      galleryMotionDesc: 'Drop in a silent looping clip (e.g. 6–8 s meadow wind or subtle flame glow behind ceramic glass).',
       stockists: 'Stockists',
       contact: 'Contact',
       collectionsHeading: 'Collections',
@@ -378,6 +390,10 @@
       returns: 'Widerruf & Rückgabe',
       shipping: 'Lieferung & Versand',
       guides: 'Ratgeber',
+      gallery: 'Galerie',
+      gallerySub: 'Fotos & Filme',
+      galleryMotionTitle: 'Video-Slot (bereit für MP4/WebM)',
+      galleryMotionDesc: 'Füge hier einen lautlosen Loop ein (z. B. 6–8 s Flammenspiel oder Lagerstimmung).',
       stockists: 'Händler',
       contact: 'Kontakt',
       collectionsHeading: 'Kollektionen',
@@ -576,6 +592,52 @@
     { id: 'transport', nl: 'Vervoer', fr: 'Transport', en: 'Transport', de: 'Transport' },
   ];
 
+  const GALLERY_ITEMS = [
+    {
+      src: './assets/editorial/banner_bw.jpg',
+      type: 'image',
+      tag: 'camp',
+      wide: true,
+      caption: { nl: 'Noordse weide — 304 RVS kachel', fr: 'Prairie nordique — Inox 304', en: 'Nordic Meadow — 304 Stainless', de: 'Nordische Wiese — 304 Edelstahl' },
+    },
+    {
+      src: './assets/editorial/spotlight_flame.jpg',
+      type: 'image',
+      tag: 'camp',
+      caption: { nl: 'Schemer in bell tent — vuurvaste mat', fr: 'Crépuscule sous tente cloche — tapis ignifugé', en: 'Dusk in Bell Tent — Fireproof Mat', de: 'Dämmerung im Glockenzelt — Schutzmatte' },
+    },
+    {
+      src: './assets/editorial/grid_detail.jpg',
+      type: 'image',
+      tag: 'detail',
+      caption: { nl: 'Geborsteld RVS rookkanaal — detailstudie', fr: 'Conduit en inox brossé — étude de détail', en: 'Brushed Flue Geometry — Detail Study', de: 'Gebürstetes Ofenrohr — Detailstudie' },
+    },
+    {
+      src: './assets/editorial/hero_stove.jpg',
+      type: 'image',
+      tag: 'camp',
+      caption: { nl: 'Open lucht — Nomad Series in hoog gras', fr: 'Plein air — Série Nomad dans l’herbe haute', en: 'Open Air — Nomad Series in Tall Grass', de: 'Im Freien — Nomad-Serie im hohen Gras' },
+    },
+    {
+      src: './assets/editorial/journal_1.jpg',
+      type: 'image',
+      tag: 'detail',
+      caption: { nl: 'Dakdoorvoer & triple-wall bescherming', fr: 'Passage de toit & protection triple paroi', en: 'Roof Exit & Triple-Wall Protector', de: 'Dachdurchführung & Dreifachwand-Schutz' },
+    },
+    {
+      src: './assets/editorial/journal_2.jpg',
+      type: 'image',
+      tag: 'camp',
+      caption: { nl: 'Avondstook achter keramisch glas', fr: 'Feu du soir derrière la vitre céramique', en: 'Evening Burn Behind Ceramic Glass', de: 'Abendfeuer hinter Keramikglas' },
+    },
+    {
+      src: './assets/editorial/journal_3.jpg',
+      type: 'image',
+      tag: 'detail',
+      caption: { nl: 'Percolator & RVS rooster — materiaalstudie', fr: 'Percolateur & grille inox — étude matière', en: 'Percolator & Grate — Material Study', de: 'Perkolator & Rost — Materialstudie' },
+    },
+  ];
+
   // Detect initial language from ?lang= query param, localStorage, or default 'nl'
   const urlLang = new URLSearchParams(location.search).get('lang')?.toLowerCase();
   const storedLang = localStorage.getItem('ww_lang');
@@ -592,6 +654,8 @@
     filters: { collection: 'all', pipe: 'all', includeDrafts: false, sort: 'featured' },
     activePipeTab: '63mm',
     faqCat: 'all',
+    galleryFilter: 'all',
+    lightboxIdx: -1,
     stockistCountry: 'all',
     stockistService: 'all',
     activeLegal: 'terms',
@@ -661,6 +725,8 @@
     qs('#searchModal').classList.remove('is-open');
     qs('#readerModal').classList.remove('is-open');
     qs('#menuDrawer').classList.remove('is-open');
+    qs('#lightbox')?.classList.remove('is-open');
+    state.lightboxIdx = -1;
     qs('#menuToggle').setAttribute('aria-expanded', 'false');
     qs('#menuToggle').textContent = t('menu');
     qs('#overlay').classList.remove('is-open');
@@ -792,6 +858,7 @@
           <a href="#/collection/houtkachels" class="menu-big-link" data-close-all><span>${esc(t('catStoves'))}</span>${ARROW_SVG}</a>
           <a href="#/collection/pijpen-warmtebescherming" class="menu-big-link" data-close-all><span>${esc(t('catPipes'))}</span>${ARROW_SVG}</a>
           <a href="#/collection/koken-bbq-vuurschalen" class="menu-big-link" data-close-all><span>${esc(t('catCooking'))}</span>${ARROW_SVG}</a>
+          <a href="#/gallery" class="menu-big-link" data-close-all><span>${esc(t('gallery'))}</span>${ARROW_SVG}</a>
           <a href="#/guides" class="menu-big-link" data-close-all><span>${esc(t('guides'))}</span>${ARROW_SVG}</a>
         </div>
         <div class="menu-sub-col">
@@ -844,6 +911,7 @@
           <a href="#/legal/privacy">${esc(t('privacy'))}</a>
         </div>
         <div class="ff-footer-col">
+          <a href="#/gallery">${esc(t('gallery'))}</a>
           <a href="#/guides">${esc(t('guides'))}</a>
           <a href="#/stockists">${esc(t('stockists'))}</a>
           <a href="#/contact">${esc(t('contact'))}</a>
@@ -987,9 +1055,7 @@
       </section>
 
       <section class="ff-spotlight">
-        <div style="width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--surface);">
-          <img src="./assets/editorial/spotlight_flame.jpg" alt="Winnerwell 304 stainless steel tent wood stove with warm amber flame at dusk inside a bell tent" style="width:100%;height:100%;object-fit:cover;display:block;">
-        </div>
+        <div></div>
         <div class="ff-spotlight-box">
           <div class="ff-spotlight-label">${esc(t('spotlightLabel'))}</div>
           <p class="ff-spotlight-copy">${esc(t('spotlightCopy'))}</p>
@@ -1016,7 +1082,10 @@
 
       <section class="ff-about-block">
         <p>${esc(t('aboutCopy'))}</p>
-        <a href="#/contact" class="pill-btn">${esc(t('aboutBtn'))} <span class="pill-arrow">→</span></a>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+          <a href="#/contact" class="pill-btn">${esc(t('aboutBtn'))} <span class="pill-arrow">→</span></a>
+          <a href="#/gallery" class="pill-btn">${esc(t('gallery'))} <span class="pill-arrow">→</span></a>
+        </div>
       </section>`;
   };
 
@@ -1159,6 +1228,77 @@
         </div>
       </section>
       ${related.length ? `<section class="page-section"><div class="section-head-ff"><h2 class="section-title-ff">${esc(t('pairWith'))}</h2></div><div class="ff-product-grid">${related.map((x) => ffCardHTML(x)).join('')}</div></section>` : ''}`;
+  };
+
+  const getFilteredGallery = () =>
+    state.galleryFilter === 'all' || state.galleryFilter === 'motion'
+      ? (state.galleryFilter === 'motion' ? [] : GALLERY_ITEMS)
+      : GALLERY_ITEMS.filter((g) => g.tag === state.galleryFilter);
+
+  const openLightbox = (idx) => {
+    const items = getFilteredGallery();
+    if (!items.length) return;
+    const norm = ((idx % items.length) + items.length) % items.length;
+    state.lightboxIdx = norm;
+    const it = items[norm];
+    qs('#lbCaption').textContent = it.caption[state.lang] || it.caption.en;
+    qs('#lbCounter').textContent = `${String(norm + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    qs('#lbStage').innerHTML =
+      it.type === 'video'
+        ? `<video src="${esc(it.src)}" autoplay muted loop playsinline controls></video>`
+        : `<img src="${esc(it.src)}" alt="${esc(it.caption[state.lang])}">`;
+    qs('#lightbox').classList.add('is-open');
+    document.body.classList.add('scroll-locked');
+  };
+
+  const renderGallery = () => {
+    const items = getFilteredGallery();
+    const tabs = [
+      { id: 'all', nl: 'Alles', fr: 'Tout', en: 'All', de: 'Alle' },
+      { id: 'camp', nl: 'Camp', fr: 'Camp', en: 'Camp', de: 'Camp' },
+      { id: 'detail', nl: 'Detail', fr: 'Détail', en: 'Detail', de: 'Detail' },
+      { id: 'motion', nl: 'Film / Video', fr: 'Vidéo', en: 'Motion', de: 'Film' },
+    ];
+    return `
+      <section class="page-section">
+        <div class="section-head-ff" style="margin-bottom:14px;">
+          <h1 class="section-title-ff">${esc(t('gallery'))}</h1>
+          <span style="font-size:12px;color:var(--muted);">${esc(t('gallerySub'))}</span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group">
+            ${tabs.map((tb) => `<button type="button" class="chip ${state.galleryFilter === tb.id ? 'is-active' : ''}" data-gallery-filter="${tb.id}">${esc(tb[state.lang])}</button>`).join('')}
+          </div>
+          <span style="font-size:11.5px;color:var(--muted);">${items.length} still${items.length === 1 ? '' : 's'} · 1 motion slot</span>
+        </div>
+        <div class="ff-gallery-grid">
+          ${items
+            .map(
+              (g, i) => `
+            <figure class="ff-gallery-item ${g.wide ? 'is-wide' : ''}">
+              <button type="button" class="ff-gallery-frame" data-lightbox-open="${i}" aria-label="${esc(g.caption[state.lang])}">
+                <img src="${esc(g.src)}" alt="${esc(g.caption[state.lang])}" ${i < 2 ? '' : 'loading="lazy"'}>
+              </button>
+              <figcaption class="ff-gallery-cap">
+                <span>${esc(g.caption[state.lang])}</span>
+                <span class="ff-journal-date" style="text-transform:uppercase;font-size:11px;">${esc(g.tag)}</span>
+              </figcaption>
+            </figure>`
+            )
+            .join('')}
+          ${
+            state.galleryFilter === 'all' || state.galleryFilter === 'motion'
+              ? `<figure class="ff-gallery-item is-wide">
+                   <div class="ff-gallery-frame ff-motion-slot">
+                     <span class="mono-sm">MP4 / WEBM · 16:9 · LOOP</span>
+                     <strong>${esc(t('galleryMotionTitle'))}</strong>
+                     <span style="max-width:44ch;font-size:12.5px;">${esc(t('galleryMotionDesc'))}</span>
+                   </div>
+                 </figure>`
+              : ''
+          }
+        </div>
+      </section>`;
   };
 
   const renderGuides = () => {
@@ -1330,6 +1470,7 @@
     else if (path === '/shop' || path.startsWith('/collection/')) app.innerHTML = renderCollection();
     else if (path.startsWith('/product/')) app.innerHTML = renderProduct(path.replace('/product/', ''));
     else if (path === '/guides') app.innerHTML = renderGuides();
+    else if (path === '/gallery') app.innerHTML = renderGallery();
     else if (path === '/stockists') app.innerHTML = renderStockists();
     else if (path === '/contact') app.innerHTML = renderContact();
     else if (path.startsWith('/legal/')) app.innerHTML = renderLegal(path.replace('/legal/', ''));
@@ -1390,6 +1531,29 @@
         qs('#readerBody').innerHTML = `<img src="${g.img}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:20px;"><h2 style="margin:0 0 14px;font-size:24px;font-weight:600;color:var(--ink);">${esc(g.title[state.lang])}</h2>${g.body[state.lang]}`;
         openOverlayEl('#readerModal');
       }
+      return;
+    }
+    const gf = e.target.closest('[data-gallery-filter]');
+    if (gf) {
+      state.galleryFilter = gf.dataset.galleryFilter;
+      render();
+      return;
+    }
+    const lbOpen = e.target.closest('[data-lightbox-open]');
+    if (lbOpen) {
+      openLightbox(Number(lbOpen.dataset.lightboxOpen));
+      return;
+    }
+    if (e.target.closest('#lbClose')) {
+      closeAll();
+      return;
+    }
+    if (e.target.closest('#lbPrev')) {
+      openLightbox(state.lightboxIdx - 1);
+      return;
+    }
+    if (e.target.closest('#lbNext')) {
+      openLightbox(state.lightboxIdx + 1);
       return;
     }
     const fc = e.target.closest('[data-faq-cat]');
@@ -1492,13 +1656,17 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAll();
+    if (state.lightboxIdx >= 0) {
+      if (e.key === 'ArrowRight') openLightbox(state.lightboxIdx + 1);
+      if (e.key === 'ArrowLeft') openLightbox(state.lightboxIdx - 1);
+    }
   });
   window.addEventListener('hashchange', () => {
     render();
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
 
-  fetch('./data/catalog.json?v=7')
+  fetch('./data/catalog.json?v=8')
     .then((r) => r.json())
     .then((data) => {
       state.catalog = data;
