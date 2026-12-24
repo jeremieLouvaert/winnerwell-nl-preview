@@ -1,15 +1,64 @@
 /* ==========================================================================
-   Winnerwell® NL — 1:1 FF Shop (Réduce®) Interactive Storefront
-   Full-Width Warm Putty Canvas (#EAE9E5) · 160-SKU Live Catalog
+   Winnerwell® — 1:1 FF Shop (Réduce®) Interactive Storefront
+   Full-Width Warm Putty Canvas (#EAE9E5) · 4 Languages: NL / FR / EN / DE
    ========================================================================== */
 (() => {
   const FREE_SHIPPING_EUR = 150;
+  const SUPPORTED_LANGS = ['nl', 'fr', 'en', 'de'];
+  const LANG_LABELS = { nl: 'Nederlands', fr: 'Français', en: 'English', de: 'Deutsch' };
+  const NUMBER_LOCALES = { nl: 'nl-NL', fr: 'fr-BE', en: 'en-GB', de: 'de-DE' };
+
   const ENTITY = {
     name: 'CanvasCamp BV',
-    address: 'Legen Heirweg 23 E, 9890 Gavere, België',
+    address: 'Legen Heirweg 23 E, 9890 Gavere, Belgium',
+    addressByLang: {
+      nl: 'Legen Heirweg 23 E, 9890 Gavere, België',
+      fr: 'Legen Heirweg 23 E, 9890 Gavere, Belgique',
+      en: 'Legen Heirweg 23 E, 9890 Gavere, Belgium',
+      de: 'Legen Heirweg 23 E, 9890 Gavere, Belgien',
+    },
     vat: 'BE 0822.182.688',
     email: 'info@canvascamp.com',
     phone: '+32 9 352 01 01',
+  };
+
+  const COLLECTION_TITLES = {
+    houtkachels: {
+      nl: 'Houtkachels & Tentkachels',
+      fr: 'Poêles à bois & de tente',
+      en: 'Wood & Tent Stoves',
+      de: 'Holz- & Zeltöfen',
+    },
+    'pijpen-warmtebescherming': {
+      nl: 'Pijpen & Hittebescherming',
+      fr: 'Conduits & Protection thermique',
+      en: 'Flue Pipes & Heat Protection',
+      de: 'Ofenrohre & Hitzeschutz',
+    },
+    'koken-bbq-vuurschalen': {
+      nl: 'Koken, BBQ & Vuurschalen',
+      fr: 'Cuisine, BBQ & Braseros',
+      en: 'Cooking, BBQ & Firepits',
+      de: 'Kochen, BBQ & Feuerschalen',
+    },
+    'tassen-matten-flashing': {
+      nl: 'Tassen, Matten & Flashing',
+      fr: 'Sacs, Tapis & Flashing',
+      en: 'Bags, Mats & Flashing',
+      de: 'Taschen, Matten & Flashing',
+    },
+    'reserveonderdelen-glas': {
+      nl: 'Reserveonderdelen & Glas',
+      fr: 'Pièces détachées & Vitres',
+      en: 'Spare Parts & Glass',
+      de: 'Ersatzteile & Glas',
+    },
+    'accessoires-onderhoud': {
+      nl: 'Accessoires & Onderhoud',
+      fr: 'Accessoires & Entretien',
+      en: 'Accessories & Care',
+      de: 'Zubehör & Pflege',
+    },
   };
 
   const ARROW_SVG = `<span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/><polyline points="6.5,2.5 10,6 6.5,9.5"/></svg></span>`;
@@ -19,9 +68,10 @@
       menu: 'Menu',
       close: 'Sluiten',
       bag: 'Bag',
+      skipToContent: 'Ga naar inhoud',
       marquee: 'Gratis verzending vanaf €150 in de Benelux — Officiële Winnerwell dealer door CanvasCamp BV',
       tagline: 'Precisie houtkachels\nvoor tijdloos buitenleven.',
-      catAll: 'Show All',
+      catAll: 'Alles bekijken',
       catStoves: 'Houtkachels',
       catPipes: 'Pijpen & Bescherming',
       catCooking: 'Koken & Vuurschalen',
@@ -41,6 +91,8 @@
       guides: 'Gidsen',
       stockists: 'Dealers',
       contact: 'Contact',
+      collectionsHeading: 'Collecties',
+      serviceHeading: 'Service & Netwerk',
       shop: 'Shop',
       addToBag: 'In winkelwagen',
       addedToast: 'Toegevoegd aan bag',
@@ -49,6 +101,7 @@
       checkout: 'Ga door naar kassa',
       remove: 'Verwijder',
       vatNote: 'Incl. BTW · Verzendkosten berekend bij kassa',
+      vatShort: 'Incl. BTW',
       noteLabel: 'Bestelnotitie (optioneel)',
       notePlaceholder: 'Bijv. gewenste leverdatum of B2B referentie',
       shipUnlocked: 'Gratis verzending binnen de Benelux geactiveerd.',
@@ -58,6 +111,7 @@
       noResults: 'Geen producten gevonden voor deze filters.',
       clearFilters: 'Wis filters',
       all: 'Alles',
+      allPipes: 'Alle pijpmaten',
       activeOnly: 'Op voorraad (53)',
       showDrafts: 'Inclusief draft (160)',
       sortFeatured: 'Aanbevolen',
@@ -65,17 +119,138 @@
       sortPriceDesc: 'Prijs: hoog → laag',
       sortName: 'Naam: A–Z',
       pipeTitle: 'Pijpdiameter & compatibiliteit',
+      inStockComponents: 'Direct leverbare onderdelen',
+      sizesInSeries: 'Maten in deze serie',
+      pairWith: 'Combineer met',
+      pipeLabel: 'Pijpdiameter',
+      materialLabel: 'Materiaal',
+      weightLabel: 'Gewicht',
+      stockLabel: 'Voorraad',
+      universal: 'Universeel',
+      inStockCount: '{n} op voorraad',
+      draftZero: 'Draft (0)',
       specs: 'Specificaties',
       pipeGuide: 'Pijpdiameter & maatgids',
       delivery: 'Levering & retourneren',
-      safety: 'Veiligheid & onderhoud',
+      deliveryBody: 'Gratis verzending in de Benelux vanaf €150. 14 dagen wettelijk herroepingsrecht via CanvasCamp BV.',
       checkoutToast: 'Shopify Checkout gekoppeld bij theme upload — {n} item(s), {t}',
       viewAll: 'Bekijk alles',
+      newBadge: 'Nieuw',
+      draftBadge: 'Draft',
+      contactIntro: 'Vragen over pijpdiameters, voorraad of B2B-bestellingen? Neem rechtstreeks contact op met ons team in Gavere.',
+      addrLabel: 'Adres',
+      vatLabel: 'BTW / KBO',
+      emailLabel: 'E-mail',
+      phoneLabel: 'Telefoon',
+      nameLabel: 'Naam',
+      msgLabel: 'Bericht',
+      sendBtn: 'Verstuur bericht →',
+      msgSent: 'Bedankt — bericht lokaal gevalideerd.',
+      legalFallbackNote: 'De officiële juridische tekst is momenteel beschikbaar in het Nederlands (leidend volgens artikel 18).',
+      returnsHtml: '<h3>Herroepingsrecht &amp; Retourneren (14 dagen)</h3><p>Consumenten kunnen binnen <strong>14 dagen</strong> na ontvangst zonder opgave van redenen herroepen via <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> of +32 9 352 01 01. Retouradres: CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, België.</p>',
+      productNotFound: 'Product niet gevonden',
+      filterBtn: 'Filter',
+      home: 'Home',
+      auditSubtitleActive: '{a} actief · {d} draft ({j} junk uitgesloten)',
+      auditSubtitlePrice: 'SKU 910235 gesynchroniseerd ({n} CC-prijzen gelijkgetrokken)',
+      auditSubtitleRedir: '301 redirects vanaf winnerwellstove.nl',
+    },
+    fr: {
+      menu: 'Menu',
+      close: 'Fermer',
+      bag: 'Panier',
+      skipToContent: 'Aller au contenu',
+      marquee: 'Livraison gratuite dès 150 € au Benelux — Revendeur officiel Winnerwell géré par CanvasCamp BV',
+      tagline: 'Poêles à bois de précision\npour un plein air intemporel.',
+      catAll: 'Tout voir',
+      catStoves: 'Poêles à bois',
+      catPipes: 'Conduits & Protection',
+      catCooking: 'Cuisine & Braseros',
+      statement: 'Winnerwell est une collection soigneusement sélectionnée de poêles portables en inox 304 et titane, où chaleur, savoir-faire et design intemporel se rencontrent pour chaque saison en plein air.',
+      spotlightLabel: 'Nomad View & Flue System',
+      spotlightCopy: 'Conçu en acier inoxydable AISI 304 avec vitre céramique haute température. Modulable avec fours, réservoirs d’eau, protections triple paroi et conduits adaptés en Ø 53, 63 et 89 mm.',
+      spotlightBtn: 'Découvrir',
+      aboutCopy: 'Winnerwell® Benelux est géré par CanvasCamp BV à Gavere, Belgique. Chaque poêle et accessoire est sélectionné pour sa durabilité, sa disponibilité réelle et sa compatibilité technique claire.',
+      aboutBtn: 'À propos & Contact',
+      newsletterLabel: 'Inscrivez-vous à la newsletter et recevez 10 % de remise de bienvenue.',
+      newsletterPlaceholder: 'Votre adresse e-mail',
+      newsletterBtn: 'S’inscrire',
+      newsletterDone: 'Inscrit — merci ! Message de bienvenue envoyé.',
+      terms: 'Conditions générales',
+      privacy: 'Politique de confidentialité',
+      returns: 'Retours & Rétractation',
+      guides: 'Guides',
+      stockists: 'Revendeurs',
+      contact: 'Contact',
+      collectionsHeading: 'Collections',
+      serviceHeading: 'Service & Réseau',
+      shop: 'Boutique',
+      addToBag: 'Ajouter au panier',
+      addedToast: 'Ajouté au panier',
+      emptyCart: 'Votre panier est actuellement vide.',
+      subtotal: 'Sous-total',
+      checkout: 'Passer à la caisse',
+      remove: 'Retirer',
+      vatNote: 'TVA incl. · Frais de port calculés à la caisse',
+      vatShort: 'TVA incl.',
+      noteLabel: 'Note de commande (optionnel)',
+      notePlaceholder: 'Ex. date souhaitée ou référence B2B',
+      shipUnlocked: 'Livraison gratuite au Benelux activée.',
+      shipRemaining: 'Encore {amt} pour la livraison gratuite.',
+      searchPlaceholder: 'Rechercher par nom, SKU ou diamètre (ex. 910234, 63mm)...',
+      soldOut: 'Épuisé (Brouillon)',
+      noResults: 'Aucun produit ne correspond à ces filtres.',
+      clearFilters: 'Effacer les filtres',
+      all: 'Tout',
+      allPipes: 'Tous diamètres',
+      activeOnly: 'En stock (53)',
+      showDrafts: 'Inclure brouillons (160)',
+      sortFeatured: 'Sélection',
+      sortPriceAsc: 'Prix : croissant',
+      sortPriceDesc: 'Prix : décroissant',
+      sortName: 'Nom : A–Z',
+      pipeTitle: 'Diamètre du conduit & compatibilité',
+      inStockComponents: 'Composants en stock',
+      sizesInSeries: 'Tailles disponibles dans cette série',
+      pairWith: 'Associer avec',
+      pipeLabel: 'Diamètre',
+      materialLabel: 'Matériau',
+      weightLabel: 'Poids',
+      stockLabel: 'Stock',
+      universal: 'Universel',
+      inStockCount: '{n} en stock',
+      draftZero: 'Brouillon (0)',
+      specs: 'Spécifications',
+      pipeGuide: 'Guide des diamètres & compatibilité',
+      delivery: 'Livraison & retours',
+      deliveryBody: 'Livraison gratuite au Benelux dès 150 €. Droit légal de rétractation de 14 jours via CanvasCamp BV.',
+      checkoutToast: 'Paiement Shopify connecté à l’import du thème — {n} article(s), {t}',
+      viewAll: 'Tout voir',
+      newBadge: 'Nouveau',
+      draftBadge: 'Brouillon',
+      contactIntro: 'Questions sur les diamètres, le stock ou les commandes B2B ? Contactez directement notre équipe à Gavere.',
+      addrLabel: 'Adresse',
+      vatLabel: 'TVA / BCE',
+      emailLabel: 'E-mail',
+      phoneLabel: 'Téléphone',
+      nameLabel: 'Nom',
+      msgLabel: 'Message',
+      sendBtn: 'Envoyer →',
+      msgSent: 'Merci — message validé localement.',
+      legalFallbackNote: 'Le texte juridique officiel est actuellement disponible en néerlandais (la version néerlandaise prévaut selon l’article 18).',
+      returnsHtml: '<h3>Droit de rétractation &amp; Retours (14 jours)</h3><p>Les consommateurs peuvent se rétracter dans un délai de <strong>14 jours</strong> après réception sans motif via <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> ou +32 9 352 01 01. Adresse de retour : CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgique.</p>',
+      productNotFound: 'Produit introuvable',
+      filterBtn: 'Filtrer',
+      home: 'Accueil',
+      auditSubtitleActive: '{a} actifs · {d} brouillons ({j} lignes exclues)',
+      auditSubtitlePrice: 'SKU 910235 synchronisé ({n} prix CC alignés)',
+      auditSubtitleRedir: 'Redirections 301 depuis winnerwellstove.nl',
     },
     en: {
       menu: 'Menu',
       close: 'Close',
       bag: 'Bag',
+      skipToContent: 'Skip to content',
       marquee: 'Free Benelux shipping on orders over €150 — Official Winnerwell dealer operated by CanvasCamp BV',
       tagline: 'Curated wood stoves\nfor timeless open air.',
       catAll: 'Show All',
@@ -98,6 +273,8 @@
       guides: 'Guides',
       stockists: 'Stockists',
       contact: 'Contact',
+      collectionsHeading: 'Collections',
+      serviceHeading: 'Support & Network',
       shop: 'Shop',
       addToBag: 'Add to bag',
       addedToast: 'Added to bag',
@@ -106,6 +283,7 @@
       checkout: 'Proceed to checkout',
       remove: 'Remove',
       vatNote: 'Incl. VAT · Shipping calculated at checkout',
+      vatShort: 'Incl. VAT',
       noteLabel: 'Order note (optional)',
       notePlaceholder: 'E.g. delivery instructions or B2B reference',
       shipUnlocked: 'Free Benelux shipping unlocked.',
@@ -115,6 +293,7 @@
       noResults: 'No products match the selected filters.',
       clearFilters: 'Clear filters',
       all: 'All',
+      allPipes: 'All pipe sizes',
       activeOnly: 'In stock (53)',
       showDrafts: 'Include drafts (160)',
       sortFeatured: 'Featured',
@@ -122,12 +301,132 @@
       sortPriceDesc: 'Price: high → low',
       sortName: 'Name: A–Z',
       pipeTitle: 'Pipe diameter & compatibility',
+      inStockComponents: 'In-stock components',
+      sizesInSeries: 'Available sizes in this series',
+      pairWith: 'Pair with',
+      pipeLabel: 'Pipe diameter',
+      materialLabel: 'Material',
+      weightLabel: 'Weight',
+      stockLabel: 'Availability',
+      universal: 'Universal',
+      inStockCount: '{n} in stock',
+      draftZero: 'Draft (0)',
       specs: 'Specifications',
       pipeGuide: 'Pipe diameter & fit guide',
       delivery: 'Delivery & returns',
-      safety: 'Safety & maintenance',
+      deliveryBody: 'Free Benelux shipping over €150. 14-day statutory right of withdrawal via CanvasCamp BV.',
       checkoutToast: 'Shopify Checkout connects on theme upload — {n} item(s), {t}',
       viewAll: 'View all',
+      newBadge: 'New',
+      draftBadge: 'Draft',
+      contactIntro: 'Questions about pipe diameters, stock, or B2B orders? Reach our team in Gavere directly.',
+      addrLabel: 'Address',
+      vatLabel: 'VAT / Reg.',
+      emailLabel: 'Email',
+      phoneLabel: 'Phone',
+      nameLabel: 'Name',
+      msgLabel: 'Message',
+      sendBtn: 'Send message →',
+      msgSent: 'Thank you — message validated locally.',
+      legalFallbackNote: 'The official legal text is currently provided in Dutch (the Dutch version prevails under Article 18).',
+      returnsHtml: '<h3>Right of Withdrawal &amp; Returns (14 days)</h3><p>Consumers may withdraw within <strong>14 days</strong> of delivery without giving a reason via <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> or +32 9 352 01 01. Return address: CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgium.</p>',
+      productNotFound: 'Product not found',
+      filterBtn: 'Filter',
+      home: 'Home',
+      auditSubtitleActive: '{a} active · {d} draft ({j} junk excluded)',
+      auditSubtitlePrice: 'SKU 910235 synced ({n} CC prices matched)',
+      auditSubtitleRedir: '301 redirects from winnerwellstove.nl',
+    },
+    de: {
+      menu: 'Menü',
+      close: 'Schließen',
+      bag: 'Warenkorb',
+      skipToContent: 'Zum Inhalt springen',
+      marquee: 'Kostenloser Versand ab 150 € in Benelux — Offizieller Winnerwell-Händler, betrieben von CanvasCamp BV',
+      tagline: 'Präzise Holzöfen\nfür zeitloses Draußensein.',
+      catAll: 'Alle ansehen',
+      catStoves: 'Holzöfen',
+      catPipes: 'Ofenrohre & Hitzeschutz',
+      catCooking: 'Kochen & Feuerschalen',
+      statement: 'Winnerwell ist eine sorgfältig kuratierte Kollektion tragbarer Holzöfen aus 304 Edelstahl und Titan — geschaffen für Wärme, Langlebigkeit und zeitloses Design zu jeder Jahreszeit im Freien.',
+      spotlightLabel: 'Nomad View & Flue System',
+      spotlightCopy: 'Gefertigt aus robustem AISI 304 Edelstahl mit hitzebeständigem Keramik-Sichtglas. Modular erweiterbar mit Backöfen, Wassertanks, Dreifachwand-Hitzeschutz und passenden Rohren in Ø 53, 63 und 89 mm.',
+      spotlightBtn: 'Jetzt kaufen',
+      aboutCopy: 'Winnerwell® Benelux wird von CanvasCamp BV in Gavere, Belgien betrieben. Jeder Ofen und jedes Zubehörteil wird nach Langlebigkeit, transparenter Verfügbarkeit und klarer Kompatibilität ausgewählt.',
+      aboutBtn: 'Über uns & Kontakt',
+      newsletterLabel: 'Melde dich für unseren Newsletter an und erhalte 10 % Willkommensrabatt.',
+      newsletterPlaceholder: 'Deine E-Mail-Adresse',
+      newsletterBtn: 'Anmelden',
+      newsletterDone: 'Angemeldet — vielen Dank!',
+      terms: 'AGB',
+      privacy: 'Datenschutzerklärung',
+      returns: 'Widerruf & Rückgabe',
+      guides: 'Ratgeber',
+      stockists: 'Händler',
+      contact: 'Kontakt',
+      collectionsHeading: 'Kollektionen',
+      serviceHeading: 'Service & Netzwerk',
+      shop: 'Shop',
+      addToBag: 'In den Warenkorb',
+      addedToast: 'Zum Warenkorb hinzugefügt',
+      emptyCart: 'Dein Warenkorb ist derzeit leer.',
+      subtotal: 'Zwischensumme',
+      checkout: 'Zur Kasse',
+      remove: 'Entfernen',
+      vatNote: 'Inkl. MwSt. · Versandkosten an der Kasse',
+      vatShort: 'Inkl. MwSt.',
+      noteLabel: 'Bestellnotiz (optional)',
+      notePlaceholder: 'Z. B. Lieferhinweis oder B2B-Referenz',
+      shipUnlocked: 'Kostenloser Versand in Benelux aktiviert.',
+      shipRemaining: 'Noch {amt} bis zum kostenlosen Versand.',
+      searchPlaceholder: 'Nach Name, SKU oder Durchmesser suchen (z. B. 910234, 63mm)...',
+      soldOut: 'Ausverkauft (Entwurf)',
+      noResults: 'Keine Produkte für diese Filter gefunden.',
+      clearFilters: 'Filter zurücksetzen',
+      all: 'Alle',
+      allPipes: 'Alle Rohrmaße',
+      activeOnly: 'Auf Lager (53)',
+      showDrafts: 'Inkl. Entwürfe (160)',
+      sortFeatured: 'Empfohlen',
+      sortPriceAsc: 'Preis: aufsteigend',
+      sortPriceDesc: 'Preis: absteigend',
+      sortName: 'Name: A–Z',
+      pipeTitle: 'Rohrdurchmesser & Kompatibilität',
+      inStockComponents: 'Sofort lieferbare Teile',
+      sizesInSeries: 'Verfügbare Größen dieser Serie',
+      pairWith: 'Passend dazu',
+      pipeLabel: 'Rohrdurchmesser',
+      materialLabel: 'Material',
+      weightLabel: 'Gewicht',
+      stockLabel: 'Bestand',
+      universal: 'Universell',
+      inStockCount: '{n} auf Lager',
+      draftZero: 'Entwurf (0)',
+      specs: 'Spezifikationen',
+      pipeGuide: 'Rohrdurchmesser & Passform',
+      delivery: 'Lieferung & Rückgabe',
+      deliveryBody: 'Kostenloser Versand in Benelux ab 150 €. 14 Tage gesetzliches Widerrufsrecht über CanvasCamp BV.',
+      checkoutToast: 'Shopify-Checkout wird beim Theme-Upload verbunden — {n} Artikel, {t}',
+      viewAll: 'Alle ansehen',
+      newBadge: 'Neu',
+      draftBadge: 'Entwurf',
+      contactIntro: 'Fragen zu Rohrdurchmessern, Lagerbestand oder B2B-Bestellungen? Kontaktiere unser Team in Gavere direkt.',
+      addrLabel: 'Adresse',
+      vatLabel: 'USt-IdNr.',
+      emailLabel: 'E-Mail',
+      phoneLabel: 'Telefon',
+      nameLabel: 'Name',
+      msgLabel: 'Nachricht',
+      sendBtn: 'Nachricht senden →',
+      msgSent: 'Vielen Dank — Nachricht lokal validiert.',
+      legalFallbackNote: 'Der rechtsverbindliche Originaltext ist derzeit auf Niederländisch hinterlegt (maßgeblich gemäß Artikel 18).',
+      returnsHtml: '<h3>Widerrufsrecht &amp; Rückgabe (14 Tage)</h3><p>Verbraucher können den Vertrag innerhalb von <strong>14 Tagen</strong> nach Erhalt ohne Angabe von Gründen per E-Mail an <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> oder +32 9 352 01 01 widerrufen. Rücksendeadresse: CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, Belgien.</p>',
+      productNotFound: 'Produkt nicht gefunden',
+      filterBtn: 'Filtern',
+      home: 'Start',
+      auditSubtitleActive: '{a} aktiv · {d} Entwürfe ({j} ausgeschlossen)',
+      auditSubtitlePrice: 'SKU 910235 synchronisiert ({n} CC-Preise abgeglichen)',
+      auditSubtitleRedir: '301-Weiterleitungen von winnerwellstove.nl',
     },
   };
 
@@ -136,100 +435,114 @@
       id: 'pipe-diameters',
       date: '12/24/26',
       img: './assets/editorial/journal_1.jpg',
-      cat: { nl: 'Pijpdiameters', en: 'Pipe Diameters' },
+      cat: { nl: 'Pijpdiameters', fr: 'Diamètres', en: 'Pipe Diameters', de: 'Rohrdurchmesser' },
       title: {
         nl: 'De juiste pijpdiameter kiezen',
+        fr: 'Choisir le bon diamètre de conduit',
         en: 'Choosing the right pipe diameter',
+        de: 'Den richtigen Rohrdurchmesser wählen',
       },
       body: {
-        nl: `<p>Elke Winnerwell tentkachel werkt met één vaste pijpdiameter. Onderdelen zijn onderling <strong>niet</strong> uitwisselbaar zonder adapter:</p>
-             <ul>
-               <li><strong>Small (S) — Ø 53 mm / 2.1 inch:</strong> Nomad S, Woodlander S en compacte 1–2 persoons tenten.</li>
-               <li><strong>Medium (M) — Ø 63 mm / 2.5 inch:</strong> Nomad M, Woodlander M, Double View M. Ideaal voor Sibley Bell tenten 300–450.</li>
-               <li><strong>Large (L) — Ø 89 mm / 3.5 inch:</strong> Nomad L, Woodlander L, External Air L. Voor Sibley 500–600 en overkappingen.</li>
-             </ul>
-             <p>Overgang nodig van Small naar Medium? Gebruik de officiële <strong>Pipe Adapter S → M (SKU 910472)</strong>.</p>`,
-        en: `<p>Every Winnerwell tent stove is built around one fixed flue diameter. Components cannot be mixed across sizes without an adapter:</p>
-             <ul>
-               <li><strong>Small (S) — Ø 53 mm / 2.1 inch:</strong> Nomad S, Woodlander S, compact 1–2 person tents.</li>
-               <li><strong>Medium (M) — Ø 63 mm / 2.5 inch:</strong> Nomad M, Woodlander M, Double View M. Built for Sibley Bell tents 300–450.</li>
-               <li><strong>Large (L) — Ø 89 mm / 3.5 inch:</strong> Nomad L, Woodlander L, External Air L. Built for Sibley 500–600 and cabins.</li>
-             </ul>
-             <p>Need to step up from Small to Medium? Use the <strong>Pipe Adapter S → M (SKU 910472)</strong>.</p>`,
+        nl: `<p>Elke Winnerwell tentkachel werkt met één vaste pijpdiameter. Onderdelen zijn onderling <strong>niet</strong> uitwisselbaar zonder adapter:</p><ul><li><strong>Small (S) — Ø 53 mm / 2.1":</strong> Nomad S, Woodlander S en compacte 1–2 persoons tenten.</li><li><strong>Medium (M) — Ø 63 mm / 2.5":</strong> Nomad M, Woodlander M, Double View M. Ideaal voor Sibley Bell tenten 300–450.</li><li><strong>Large (L) — Ø 89 mm / 3.5":</strong> Nomad L, Woodlander L, External Air L. Voor Sibley 500–600 en overkappingen.</li></ul><p>Overgang nodig van Small naar Medium? Gebruik de officiële <strong>Pipe Adapter S → M (SKU 910472)</strong>.</p>`,
+        fr: `<p>Chaque poêle de tente Winnerwell fonctionne avec un diamètre de conduit fixe. Les pièces ne sont <strong>pas</strong> interchangeables sans adaptateur :</p><ul><li><strong>Small (S) — Ø 53 mm / 2.1" :</strong> Nomad S, Woodlander S et tentes compactes 1–2 personnes.</li><li><strong>Medium (M) — Ø 63 mm / 2.5" :</strong> Nomad M, Woodlander M, Double View M. Idéal pour tentes Sibley Bell 300–450.</li><li><strong>Large (L) — Ø 89 mm / 3.5" :</strong> Nomad L, Woodlander L, External Air L. Pour Sibley 500–600 et grands abris.</li></ul><p>Besoin de passer de Small à Medium ? Utilisez l’<strong>adaptateur S → M (SKU 910472)</strong>.</p>`,
+        en: `<p>Every Winnerwell tent stove is built around one fixed flue diameter. Components cannot be mixed across sizes without an adapter:</p><ul><li><strong>Small (S) — Ø 53 mm / 2.1":</strong> Nomad S, Woodlander S, compact 1–2 person tents.</li><li><strong>Medium (M) — Ø 63 mm / 2.5":</strong> Nomad M, Woodlander M, Double View M. Built for Sibley Bell tents 300–450.</li><li><strong>Large (L) — Ø 89 mm / 3.5":</strong> Nomad L, Woodlander L, External Air L. Built for Sibley 500–600 and cabins.</li></ul><p>Need to step up from Small to Medium? Use the <strong>Pipe Adapter S → M (SKU 910472)</strong>.</p>`,
+        de: `<p>Jeder Winnerwell Zeltkachel-Typ basiert auf einem festen Rohrdurchmesser. Bauteile sind ohne Adapter <strong>nicht</strong> untereinander kombinierbar:</p><ul><li><strong>Small (S) — Ø 53 mm / 2.1":</strong> Nomad S, Woodlander S und kompakte 1–2-Personen-Zelte.</li><li><strong>Medium (M) — Ø 63 mm / 2.5":</strong> Nomad M, Woodlander M, Double View M. Optimal für Sibley Bell Zelte 300–450.</li><li><strong>Large (L) — Ø 89 mm / 3.5":</strong> Nomad L, Woodlander L, External Air L. Für Sibley 500–600 und große Unterstände.</li></ul><p>Übergang von Small auf Medium benötigt? Nutze den <strong>Pipe Adapter S → M (SKU 910472)</strong>.</p>`,
       },
     },
     {
       id: 'first-burn',
       date: '12/18/26',
       img: './assets/editorial/journal_2.jpg',
-      cat: { nl: 'Installatie', en: 'Installation' },
+      cat: { nl: 'Installatie', fr: 'Installation', en: 'Installation', de: 'Installation' },
       title: {
         nl: 'Eerste keer schoonstoken & veiligheid',
+        fr: 'Première chauffe & sécurité en tente',
         en: 'First burn-in & tent safety',
+        de: 'Erstes Einbrennen & Sicherheit',
       },
       body: {
-        nl: `<p>Stook een nieuwe kachel altijd eerst <strong>1–2 uur buiten</strong> in de open lucht schoon om eventuele productieresten te laten verdampen voordat je hem in een tent opstelt.</p>
-             <ul>
-               <li>Plaats een brandwerende mat onder de kachel.</li>
-               <li>Gebruik een <strong>Triple-Wall Heat Protector</strong> en silicone Flashing Kit bij de dakdoorvoer.</li>
-               <li>Houd minimaal 40 cm afstand tot tentdoek en monteer altijd een CO-melder.</li>
-             </ul>`,
-        en: `<p>Always cure a new stove with a <strong>1–2 hour outdoor burn-in</strong> before placing it inside a tent so residual oils burn off cleanly.</p>
-             <ul>
-               <li>Place a fireproof mat directly underneath the firebox.</li>
-               <li>Use a <strong>Triple-Wall Heat Protector</strong> with a silicone Flashing Kit at the roof exit.</li>
-               <li>Maintain at least 40 cm clearance and always mount a certified CO detector.</li>
-             </ul>`,
+        nl: `<p>Stook een nieuwe kachel altijd eerst <strong>1–2 uur buiten</strong> in de open lucht schoon om eventuele productieresten te laten verdampen voordat je hem in een tent opstelt.</p><ul><li>Plaats een brandwerende mat onder de kachel.</li><li>Gebruik een <strong>Triple-Wall Heat Protector</strong> en silicone Flashing Kit bij de dakdoorvoer.</li><li>Houd minimaal 40 cm afstand tot tentdoek en monteer altijd een CO-melder.</li></ul>`,
+        fr: `<p>Effectuez toujours une première chauffe d’<strong>1 à 2 heures à l’extérieur</strong> avant d’installer le poêle dans une tente afin d’éliminer les huiles résiduelles.</p><ul><li>Placez un tapis ignifugé sous le poêle.</li><li>Installez une <strong>protection triple paroi</strong> avec un kit Flashing en silicone au passage de toit.</li><li>Gardez au moins 40 cm de distance et installez un détecteur de CO certifié.</li></ul>`,
+        en: `<p>Always cure a new stove with a <strong>1–2 hour outdoor burn-in</strong> before placing it inside a tent so residual oils burn off cleanly.</p><ul><li>Place a fireproof mat directly underneath the firebox.</li><li>Use a <strong>Triple-Wall Heat Protector</strong> with a silicone Flashing Kit at the roof exit.</li><li>Maintain at least 40 cm clearance and always mount a certified CO detector.</li></ul>`,
+        de: `<p>Brenn einen neuen Ofen immer zuerst <strong>1–2 Stunden im Freien</strong> ein, damit eventuelle Produktionsrückstände sauber verdampfen.</p><ul><li>Lege eine feuerfeste Schutzmatte unter den Ofen.</li><li>Verwende einen <strong>Dreifachwand-Hitzeschutz</strong> samt Silikon-Flashing-Kit an der Dachdurchführung.</li><li>Halte mindestens 40 cm Abstand zur Zeltwand ein und montiere stets einen CO-Melder.</li></ul>`,
       },
     },
     {
       id: 'maintenance',
       date: '12/10/26',
       img: './assets/editorial/journal_3.jpg',
-      cat: { nl: 'Onderhoud', en: 'Maintenance' },
+      cat: { nl: 'Onderhoud', fr: 'Entretien', en: 'Maintenance', de: 'Pflege' },
       title: {
         nl: 'Onderhoud van 304 RVS & glas',
+        fr: 'Entretien de l’inox 304 & de la vitre',
         en: 'Caring for 304 steel & glass',
+        de: 'Pflege von 304 Edelstahl & Glas',
       },
       body: {
         nl: `<p>Stook bij voorkeur droog, onbehandeld hout (&lt; 20% vocht). Reinig na elke trip het rookkanaal met een passende <strong>Pipe Brush (S/M/L)</strong> en veeg keramisch glas schoon met een vochtige doek en koude witte as.</p>`,
+        fr: `<p>Utilisez du bois sec et non traité (&lt; 20 % d’humidité). Nettoyez le conduit après chaque sortie avec une <strong>brosse adaptée (S/M/L)</strong> et la vitre céramique avec un chiffon humide et un peu de cendre blanche froide.</p>`,
         en: `<p>Burn seasoned, untreated firewood (&lt; 20% moisture). Sweep the flue after each trip with a matching <strong>Pipe Brush (S/M/L)</strong> and polish ceramic viewing glass with a damp cloth and cold white ash.</p>`,
+        de: `<p>Verheize trockenes, unbehandeltes Holz (&lt; 20 % Restfeuchte). Reinige das Rauchrohr nach jeder Tour mit einer passenden <strong>Rohrbürste (S/M/L)</strong> und das Keramikglas mit einem feuchten Tuch und kalter weißer Asche.</p>`,
       },
     },
   ];
 
   const STOCKISTS = [
-    { name: 'CanvasCamp BV', badge: 'HQ / FLAGSHIP', location: 'Legen Heirweg 23 E, 9890 Gavere', country: 'BE', services: ['Showroom', 'B2B', 'Afhaling'], link: '#/contact', label: 'Contact' },
-    { name: 'Winnerwell NL Distributie', badge: 'OFFICIAL NL', location: 'Veilingweg 1, 5301 KM Zaltbommel', country: 'NL', services: ['Webshop', 'Service'], link: 'mailto:info@canvascamp.com', label: 'E-mail', ext: true },
-    { name: 'CanvasCamp EU Online', badge: 'EUROPE', location: 'canvascamp.com/nl', country: 'BE', services: ['Webshop', 'Showroom', 'B2B'], link: 'https://www.canvascamp.com/nl', label: 'Website', ext: true },
+    { name: 'CanvasCamp BV', badge: 'HQ / FLAGSHIP', location: 'Legen Heirweg 23 E, 9890 Gavere', country: 'BE', services: ['Showroom', 'B2B', 'Pickup'], link: '#/contact', labelKey: 'contact' },
+    { name: 'Winnerwell NL Distribution', badge: 'OFFICIAL NL', location: 'Veilingweg 1, 5301 KM Zaltbommel', country: 'NL', services: ['Webshop', 'Service'], link: 'mailto:info@canvascamp.com', labelKey: 'emailLabel', ext: true },
+    { name: 'CanvasCamp EU Online', badge: 'EUROPE', location: 'canvascamp.com', country: 'BE', services: ['Webshop', 'Showroom', 'B2B'], link: 'https://www.canvascamp.com/', labelKey: 'viewAll', ext: true },
   ];
 
   const PIPE_SPECS = {
     '53mm': {
       mm: 'Ø 53 mm',
       sub: '2.1 inch — Small (S)',
-      title: { nl: 'Compacte tenten & solo-expedities', en: 'Compact shelters & solo trips' },
-      desc: { nl: 'Combineer uitsluitend Small pijpdelen, vonkenvangers en luchtregelaars met Small kachels (53 mm / 2.1").', en: 'Pair exclusively with Small flue sections, spark arrestors, and controllers (53 mm / 2.1").' },
-      rows: [{ k: 'Diameter', v: '53 mm / 2.1"' }, { k: 'Series', v: 'Nomad S · Woodlander S' }, { k: 'Tent', v: '1–2 persoons' }, { k: 'Adapter → M', v: 'SKU 910472' }],
+      title: { nl: 'Compacte tenten & solo-expedities', fr: 'Tentes compactes & solo', en: 'Compact shelters & solo trips', de: 'Kompaktzelte & Solotouren' },
+      desc: {
+        nl: 'Combineer uitsluitend Small pijpdelen, vonkenvangers en luchtregelaars met Small kachels (53 mm / 2.1").',
+        fr: 'À associer uniquement avec des conduits, pare-étincelles et régulateurs Small (53 mm / 2.1").',
+        en: 'Pair exclusively with Small flue sections, spark arrestors, and controllers (53 mm / 2.1").',
+        de: 'Ausschließlich mit Small-Rohren, Funkenfängern und Zugreglern kombinieren (53 mm / 2.1").',
+      },
+      rows: [{ k: 'Diameter', v: '53 mm / 2.1"' }, { k: 'Series', v: 'Nomad S · Woodlander S' }, { k: 'Tent', v: '1–2 pers.' }, { k: 'Adapter → M', v: 'SKU 910472' }],
     },
     '63mm': {
       mm: 'Ø 63 mm',
       sub: '2.5 inch — Medium (M)',
-      title: { nl: 'Bell tenten, tipi & 2–4 personen', en: 'Bell tents, tipis & 2–4 campers' },
-      desc: { nl: 'De standaardmaat voor Sibley Bell tenten (300–450). Past op alle Medium 63 mm / 2.5" aansluitingen.', en: 'The go-to diameter for Sibley Bell tents (300–450). Fits all Medium 63 mm / 2.5" outlets.' },
+      title: { nl: 'Bell tenten, tipi & 2–4 personen', fr: 'Tentes cloches, tipis & 2–4 pers.', en: 'Bell tents, tipis & 2–4 campers', de: 'Glockenzelte, Tipis & 2–4 Pers.' },
+      desc: {
+        nl: 'De standaardmaat voor Sibley Bell tenten (300–450). Past op alle Medium 63 mm / 2.5" aansluitingen.',
+        fr: 'Le format standard pour les tentes Sibley Bell (300–450). Compatible avec toutes les sorties Medium 63 mm.',
+        en: 'The go-to diameter for Sibley Bell tents (300–450). Fits all Medium 63 mm / 2.5" outlets.',
+        de: 'Die Standardgröße für Sibley Bell Zelte (300–450). Passend für alle Medium 63 mm / 2.5" Anschlüsse.',
+      },
       rows: [{ k: 'Diameter', v: '63 mm / 2.5"' }, { k: 'Series', v: 'Nomad M · Woodlander M · Double View M' }, { k: 'Tent', v: 'Sibley 300–450' }, { k: 'Flashing', v: 'SKU 910311' }],
     },
     '89mm': {
       mm: 'Ø 89 mm',
       sub: '3.5 inch — Large (L)',
-      title: { nl: 'Grote bell tenten & glamping', en: 'Large bell tents & glamping' },
-      desc: { nl: 'Maximale trek en warmteafgifte voor grote ruimtes en 4-seizoenen gebruik (89 mm / 3.5").', en: 'Maximum draft and heat output for spacious shelters and four-season stays (89 mm / 3.5").' },
+      title: { nl: 'Grote bell tenten & glamping', fr: 'Grandes tentes & glamping', en: 'Large bell tents & glamping', de: 'Großzelte & Glamping' },
+      desc: {
+        nl: 'Maximale trek en warmteafgifte voor grote ruimtes en 4-seizoenen gebruik (89 mm / 3.5").',
+        fr: 'Tirage et puissance thermique maximaux pour les grands espaces quatre saisons (89 mm / 3.5").',
+        en: 'Maximum draft and heat output for spacious shelters and four-season stays (89 mm / 3.5").',
+        de: 'Maximaler Zug und Wärmeleistung für große Zelte im Ganzjahreseinsatz (89 mm / 3.5").',
+      },
       rows: [{ k: 'Diameter', v: '89 mm / 3.5"' }, { k: 'Series', v: 'Nomad L · Woodlander L · External Air L' }, { k: 'Tent', v: 'Sibley 500–600' }, { k: 'Flashing', v: 'SKU 910452' }],
     },
   };
 
+  // Detect initial language from ?lang= query param, localStorage, or default 'nl'
+  const urlLang = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+  const storedLang = localStorage.getItem('ww_lang');
+  const initialLang = SUPPORTED_LANGS.includes(urlLang)
+    ? urlLang
+    : SUPPORTED_LANGS.includes(storedLang)
+    ? storedLang
+    : 'nl';
+
   const state = {
-    lang: 'nl',
+    lang: initialLang,
     catalog: null,
     cart: JSON.parse(localStorage.getItem('ww_cart') || '[]'),
     filters: { collection: 'all', pipe: 'all', includeDrafts: false, sort: 'featured' },
@@ -239,13 +552,37 @@
     activeLegal: 'terms',
   };
 
-  const t = (k) => I18N[state.lang][k] ?? k;
+  const t = (k) => I18N[state.lang]?.[k] ?? I18N.nl[k] ?? k;
+  const colTitle = (handle) => COLLECTION_TITLES[handle]?.[state.lang] || handle;
+  const compatText = (p) => {
+    if (state.lang === 'en') return p.compat_en;
+    if (state.lang === 'fr') {
+      if (p.pipe_code === '53mm') return 'Compatible avec les poêles Winnerwell Small (conduit Ø 53 mm / 2.1").';
+      if (p.pipe_code === '63mm') return 'Compatible avec les poêles Winnerwell Medium (conduit Ø 63 mm / 2.5").';
+      if (p.pipe_code === '89mm') return 'Compatible avec les poêles Winnerwell Large (conduit Ø 89 mm / 3.5").';
+      return `Fait partie de la collection ${colTitle(p.collection)}. Vérifiez toujours les dimensions selon votre modèle.`;
+    }
+    if (state.lang === 'de') {
+      if (p.pipe_code === '53mm') return 'Passend für Winnerwell Small Öfen (Ø 53 mm / 2.1" Rohrsystem).';
+      if (p.pipe_code === '63mm') return 'Passend für Winnerwell Medium Öfen (Ø 63 mm / 2.5" Rohrsystem).';
+      if (p.pipe_code === '89mm') return 'Passend für Winnerwell Large Öfen (Ø 89 mm / 3.5" Rohrsystem).';
+      return `Teil der Kollektion ${colTitle(p.collection)}. Bitte prüfe die Maße anhand deines Ofenmodells.`;
+    }
+    return p.compat_nl;
+  };
+
   const fmtEUR = (v) =>
-    new Intl.NumberFormat(state.lang === 'nl' ? 'nl-NL' : 'en-GB', { style: 'currency', currency: 'EUR' }).format(Number(v) || 0);
+    new Intl.NumberFormat(NUMBER_LOCALES[state.lang] || 'nl-NL', { style: 'currency', currency: 'EUR' }).format(Number(v) || 0);
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const qs = (s, r = document) => r.querySelector(s);
   const qsa = (s, r = document) => [...r.querySelectorAll(s)];
   const saveCart = () => localStorage.setItem('ww_cart', JSON.stringify(state.cart));
+  const setLang = (lang) => {
+    if (!SUPPORTED_LANGS.includes(lang)) return;
+    state.lang = lang;
+    localStorage.setItem('ww_lang', lang);
+    render();
+  };
 
   let toastTimer;
   const showToast = (msg) => {
@@ -273,6 +610,11 @@
     qs(id).classList.add('is-open');
     document.body.classList.add('scroll-locked');
   };
+
+  const langOptionsHTML = () =>
+    SUPPORTED_LANGS.map(
+      (code) => `<option value="${code}" ${state.lang === code ? 'selected' : ''}>${LANG_LABELS[code]}</option>`
+    ).join('');
 
   const blueprintHTML = (sku, small = false) => `
     <div class="bp-placeholder" ${small ? 'style="padding:6px;gap:4px;"' : ''}>
@@ -373,6 +715,8 @@
   // Shell
   const renderShell = () => {
     document.documentElement.lang = state.lang;
+    const skip = qs('.skip-link');
+    if (skip) skip.textContent = t('skipToContent');
     qs('#searchInput').placeholder = t('searchPlaceholder');
 
     const menuOpen = qs('#menuDrawer').classList.contains('is-open');
@@ -388,13 +732,13 @@
           <a href="#/guides" class="menu-big-link" data-close-all><span>${esc(t('guides'))}</span>${ARROW_SVG}</a>
         </div>
         <div class="menu-sub-col">
-          <h4>Collecties</h4>
+          <h4>${esc(t('collectionsHeading'))}</h4>
           <ul class="menu-sub-list">
             ${(state.catalog?.collections || [])
-              .map((c) => `<li><a href="#/collection/${c.handle}" data-close-all>${esc(state.lang === 'nl' ? c.title_nl : c.title_en)} (${c.active})</a></li>`)
+              .map((c) => `<li><a href="#/collection/${c.handle}" data-close-all>${esc(colTitle(c.handle))} (${c.active})</a></li>`)
               .join('')}
           </ul>
-          <h4>Service &amp; Netwerk</h4>
+          <h4>${esc(t('serviceHeading'))}</h4>
           <ul class="menu-sub-list">
             <li><a href="#/stockists" data-close-all>${esc(t('stockists'))}</a></li>
             <li><a href="#/contact" data-close-all>${esc(t('contact'))}</a></li>
@@ -404,11 +748,8 @@
         </div>
       </div>
       <div class="menu-drawer-foot">
-        <span style="font-size:12px;color:var(--muted);">${esc(ENTITY.name)} · ${esc(ENTITY.address)} · ${esc(ENTITY.vat)}</span>
-        <select class="ff-lang-select" data-lang-select aria-label="Language">
-          <option value="nl" ${state.lang === 'nl' ? 'selected' : ''}>Nederlands (NL)</option>
-          <option value="en" ${state.lang === 'en' ? 'selected' : ''}>English (EN)</option>
-        </select>
+        <span style="font-size:12px;color:var(--muted);">${esc(ENTITY.name)} · ${esc(ENTITY.addressByLang[state.lang])} · ${esc(ENTITY.vat)}</span>
+        <select class="ff-lang-select" data-lang-select aria-label="Language">${langOptionsHTML()}</select>
       </div>`;
 
     qs('#newsletterSlot').innerHTML = `
@@ -425,7 +766,7 @@
         <div class="ff-footer-col">
           <span><strong>© 2026 Winnerwell<sup>®</sup></strong></span>
           <span class="ff-footer-muted">${esc(ENTITY.name)} · ${esc(ENTITY.vat)}</span>
-          <span class="ff-footer-muted">${esc(ENTITY.address)}</span>
+          <span class="ff-footer-muted">${esc(ENTITY.addressByLang[state.lang])}</span>
         </div>
         <div class="ff-footer-col">
           <a href="#/legal/terms">${esc(t('terms'))}</a>
@@ -439,10 +780,7 @@
           <a href="#/migration-audit" class="ff-footer-muted">CSV &amp; 301 Audit</a>
         </div>
         <div class="ff-footer-col" style="align-items:flex-end;">
-          <select class="ff-lang-select" data-lang-select aria-label="Language">
-            <option value="nl" ${state.lang === 'nl' ? 'selected' : ''}>Nederlands</option>
-            <option value="en" ${state.lang === 'en' ? 'selected' : ''}>English</option>
-          </select>
+          <select class="ff-lang-select" data-lang-select aria-label="Language">${langOptionsHTML()}</select>
         </div>
       </div>`;
   };
@@ -451,9 +789,9 @@
   const ffCardHTML = (p, opts = {}) => {
     const isSale = p.compare_at_price > p.price;
     const flag = !p.in_stock
-      ? `<span class="ff-card-flag is-draft">Draft</span>`
-      : opts.badge
-      ? `<span class="ff-card-flag">${esc(opts.badge)}</span>`
+      ? `<span class="ff-card-flag is-draft">${esc(t('draftBadge'))}</span>`
+      : opts.isNew
+      ? `<span class="ff-card-flag">${esc(t('newBadge'))}</span>`
       : p.pipe_code
       ? `<span class="ff-card-flag" style="color:var(--muted);font-weight:500;">${esc(p.pipe_code)}</span>`
       : '';
@@ -472,7 +810,6 @@
       </article>`;
   };
 
-  // Pipe compatibility section
   const pipeSectionHTML = () => {
     const active = state.activePipeTab;
     const spec = PIPE_SPECS[active];
@@ -504,26 +841,25 @@
           </div>
           <div>
             <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);margin-bottom:14px;">
-              ${state.lang === 'nl' ? 'Direct leverbare onderdelen' : 'In-stock components'} (${items.length})
+              ${esc(t('inStockComponents'))} (${items.length})
             </div>
             <div class="compat-chips">
               ${items.map((p) => `<a href="#/product/${encodeURIComponent(p.handle)}" class="chip">${esc(p.title.replace('Winnerwell ', ''))}</a>`).join('')}
             </div>
             <div style="margin-top:22px;">
-              <a href="#/shop?pipe=${active}" class="pill-btn pill-btn-dark">Filter ${spec.mm} <span class="pill-arrow">→</span></a>
+              <a href="#/shop?pipe=${active}" class="pill-btn pill-btn-dark">${esc(t('filterBtn'))} ${spec.mm} <span class="pill-arrow">→</span></a>
             </div>
           </div>
         </div>
       </section>`;
   };
 
-  // HOME — 1:1 FF Shop (Réduce®) Architecture
   const renderHome = () => {
     const bySku = (s) => state.catalog.products.find((p) => p.sku === s);
     const gridItems = [
-      { p: bySku('910234'), badge: 'New' },
+      { p: bySku('910234'), isNew: true },
       { p: bySku('910235') },
-      { p: bySku('910434'), badge: 'New' },
+      { p: bySku('910434'), isNew: true },
       { p: bySku('910362') },
       { editorial: true },
       { p: bySku('910311') },
@@ -531,11 +867,9 @@
       { p: bySku('910301') },
       { p: bySku('910398') },
     ];
-
     const mq = `<span>${esc(t('marquee'))}</span>`;
 
     return `
-      <!-- 1/3 + 2/3 Full-Bleed Split Hero -->
       <section class="ff-hero">
         <div class="ff-hero-left">
           <p class="ff-hero-tagline">${esc(t('tagline')).replace('\n', '<br>')}</p>
@@ -554,38 +888,32 @@
         </div>
       </section>
 
-      <!-- Scrolling Marquee -->
       <div class="marquee" aria-label="Shipping notice">
         <div class="marquee-track">${mq}${mq}${mq}${mq}${mq}${mq}</div>
       </div>
 
-      <!-- Centered Manifesto Statement -->
-      <section class="ff-statement">
-        <p>${esc(t('statement'))}</p>
-      </section>
+      <section class="ff-statement"><p>${esc(t('statement'))}</p></section>
 
-      <!-- Borderless 3-Col Gallery Grid w/ Center Editorial Macro Photo -->
       <section class="ff-grid-section">
         <div class="ff-product-grid">
           ${gridItems
-            .map((slot) => {
-              if (slot.editorial) {
-                return `<div class="ff-card"><div class="ff-card-media is-photo"><img src="./assets/editorial/grid_detail.jpg" alt="Brushed 304 stainless steel flue pipe macro detail"></div></div>`;
-              }
-              return slot.p ? ffCardHTML(slot.p, { eager: true, badge: slot.badge }) : '';
-            })
+            .map((slot) =>
+              slot.editorial
+                ? `<div class="ff-card"><div class="ff-card-media is-photo"><img src="./assets/editorial/grid_detail.jpg" alt="Brushed 304 stainless steel flue pipe macro detail"></div></div>`
+                : slot.p
+                ? ffCardHTML(slot.p, { eager: true, isNew: slot.isNew })
+                : ''
+            )
             .join('')}
         </div>
       </section>
 
-      <!-- Full-Width Dramatic B&W Campaign Banner -->
       <section class="ff-banner">
         <div class="ff-banner-frame">
           <img src="./assets/editorial/banner_bw.jpg" alt="Winnerwell wood stove in misty Nordic meadow campaign">
         </div>
       </section>
 
-      <!-- Asymmetric Spotlight Split ("Out Now") -->
       <section class="ff-spotlight">
         <div></div>
         <div class="ff-spotlight-box">
@@ -595,10 +923,8 @@
         </div>
       </section>
 
-      <!-- Pipe Diameter Compatibility Matrix -->
       ${pipeSectionHTML()}
 
-      <!-- 3-Col Editorial Journal / Guides -->
       <section class="ff-grid-section" style="padding-top:clamp(56px,7vw,96px);padding-bottom:0;">
         <div class="ff-journal-grid">
           ${GUIDES.map(
@@ -614,14 +940,12 @@
         </div>
       </section>
 
-      <!-- Soft Centered About Statement -->
       <section class="ff-about-block">
         <p>${esc(t('aboutCopy'))}</p>
         <a href="#/contact" class="pill-btn">${esc(t('aboutBtn'))} <span class="pill-arrow">→</span></a>
       </section>`;
   };
 
-  // Collection View
   const renderCollection = () => {
     const f = state.filters;
     let list = [...state.catalog.products];
@@ -634,8 +958,7 @@
     else if (f.sort === 'name') list.sort((a, b) => a.title.localeCompare(b.title));
     else list.sort((a, b) => (b.in_stock ? 1 : 0) - (a.in_stock ? 1 : 0) || (b.image_main ? 1 : 0) - (a.image_main ? 1 : 0));
 
-    const colObj = state.catalog.collections.find((c) => c.handle === f.collection);
-    const title = colObj ? (state.lang === 'nl' ? colObj.title_nl : colObj.title_en) : t('catAll');
+    const title = f.collection !== 'all' ? colTitle(f.collection) : t('catAll');
 
     return `
       <section class="page-section">
@@ -650,14 +973,14 @@
               .map(
                 (c) => `
               <button type="button" class="chip ${f.collection === c.handle ? 'is-active' : ''}" data-filter-col="${c.handle}">
-                ${esc((state.lang === 'nl' ? c.title_nl : c.title_en).split(',')[0].split('&')[0].trim())}
+                ${esc(colTitle(c.handle).split(',')[0].split('&')[0].trim())}
               </button>`
               )
               .join('')}
           </div>
           <div class="filter-group">
             <select class="filter-select" id="pipeFilterSelect" aria-label="Pipe diameter">
-              <option value="all" ${f.pipe === 'all' ? 'selected' : ''}>${state.lang === 'nl' ? 'Alle pijpmaten' : 'All pipe sizes'}</option>
+              <option value="all" ${f.pipe === 'all' ? 'selected' : ''}>${esc(t('allPipes'))}</option>
               <option value="53mm" ${f.pipe === '53mm' ? 'selected' : ''}>Ø 53 mm (Small)</option>
               <option value="63mm" ${f.pipe === '63mm' ? 'selected' : ''}>Ø 63 mm (Medium)</option>
               <option value="89mm" ${f.pipe === '89mm' ? 'selected' : ''}>Ø 89 mm (Large)</option>
@@ -682,11 +1005,10 @@
       </section>`;
   };
 
-  // Product Detail Page
   const renderProduct = (handle) => {
     const p = state.catalog.products.find((x) => x.handle === decodeURIComponent(handle));
     if (!p) {
-      return `<section class="page-section"><div class="empty-state"><h1>Product niet gevonden</h1><a href="#/shop" class="pill-btn pill-btn-dark" style="margin-top:16px;">${esc(t('catAll'))} →</a></div></section>`;
+      return `<section class="page-section"><div class="empty-state"><h1>${esc(t('productNotFound'))}</h1><a href="#/shop" class="pill-btn pill-btn-dark" style="margin-top:16px;">${esc(t('catAll'))} →</a></div></section>`;
     }
     const siblings = state.catalog.products
       .filter((x) => x.family_group === p.family_group && x.size_badge && x.sku !== p.sku)
@@ -698,8 +1020,8 @@
 
     return `
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="#/">Home</a><span>/</span>
-        <a href="#/collection/${p.collection}">${esc(state.lang === 'nl' ? p.collection_nl : p.collection_en)}</a><span>/</span>
+        <a href="#/">${esc(t('home'))}</a><span>/</span>
+        <a href="#/collection/${p.collection}">${esc(colTitle(p.collection))}</a><span>/</span>
         <span style="color:var(--ink);">${esc(p.title)}</span>
       </nav>
       <section class="pdp-grid">
@@ -721,20 +1043,20 @@
           <div class="pdp-price-block">
             <span class="pdp-price">${fmtEUR(p.price)}</span>
             ${p.compare_at_price > p.price ? `<s style="color:var(--muted);font-size:15px;">${fmtEUR(p.compare_at_price)}</s>` : ''}
-            <span style="font-size:11.5px;color:var(--muted);margin-left:auto;">Incl. BTW · ${esc(p.price_source)}</span>
+            <span style="font-size:11.5px;color:var(--muted);margin-left:auto;">${esc(t('vatShort'))} · ${esc(p.price_source)}</span>
           </div>
           ${
             siblings.length > 1
-              ? `<div><div class="mono-sm" style="color:var(--muted);margin-bottom:8px;">Maten in deze serie</div>
+              ? `<div><div class="mono-sm" style="color:var(--muted);margin-bottom:8px;">${esc(t('sizesInSeries'))}</div>
                    <div class="size-pills">${siblings.map((s) => `<a href="#/product/${encodeURIComponent(s.handle)}" class="size-pill ${s.sku === p.sku ? 'is-active' : ''} ${!s.in_stock ? 'is-draft' : ''}">${esc(s.size_badge)}</a>`).join('')}</div>
                  </div>`
               : ''
           }
           <div class="pdp-meta-grid">
-            <div class="pdp-meta-cell"><span class="mono-sm">Pijpdiameter</span><span>${esc(p.pipe_label || 'Universeel')}</span></div>
-            <div class="pdp-meta-cell"><span class="mono-sm">Materiaal</span><span>${esc(p.material)}</span></div>
-            <div class="pdp-meta-cell"><span class="mono-sm">Gewicht</span><span class="tabular">${p.weight_g > 0 ? `${(p.weight_g / 1000).toFixed(2)} kg` : '—'}</span></div>
-            <div class="pdp-meta-cell"><span class="mono-sm">Voorraad</span><span>${p.in_stock ? `${p.stock_qty} op voorraad` : 'Draft (0)'}</span></div>
+            <div class="pdp-meta-cell"><span class="mono-sm">${esc(t('pipeLabel'))}</span><span>${esc(p.pipe_label || t('universal'))}</span></div>
+            <div class="pdp-meta-cell"><span class="mono-sm">${esc(t('materialLabel'))}</span><span>${esc(p.material)}</span></div>
+            <div class="pdp-meta-cell"><span class="mono-sm">${esc(t('weightLabel'))}</span><span class="tabular">${p.weight_g > 0 ? `${(p.weight_g / 1000).toFixed(2)} kg` : '—'}</span></div>
+            <div class="pdp-meta-cell"><span class="mono-sm">${esc(t('stockLabel'))}</span><span>${p.in_stock ? esc(t('inStockCount').replace('{n}', p.stock_qty)) : esc(t('draftZero'))}</span></div>
           </div>
           <div class="pdp-buy-row">
             <div class="qty-stepper">
@@ -753,16 +1075,16 @@
             </div>
             <div class="accordion-item">
               <button type="button" class="accordion-trigger" data-acc-btn aria-expanded="false"><span>${esc(t('pipeGuide'))}</span><span class="accordion-icon"></span></button>
-              <div class="accordion-panel"><div class="accordion-inner"><div class="accordion-content"><p>${esc(state.lang === 'nl' ? p.compat_nl : p.compat_en)}</p></div></div></div>
+              <div class="accordion-panel"><div class="accordion-inner"><div class="accordion-content"><p>${esc(compatText(p))}</p></div></div></div>
             </div>
             <div class="accordion-item">
               <button type="button" class="accordion-trigger" data-acc-btn aria-expanded="false"><span>${esc(t('delivery'))}</span><span class="accordion-icon"></span></button>
-              <div class="accordion-panel"><div class="accordion-inner"><div class="accordion-content"><p>Gratis verzending in de Benelux vanaf €150. 14 dagen wettelijk herroepingsrecht via CanvasCamp BV.</p></div></div></div>
+              <div class="accordion-panel"><div class="accordion-inner"><div class="accordion-content"><p>${esc(t('deliveryBody'))}</p></div></div></div>
             </div>
           </div>
         </div>
       </section>
-      ${related.length ? `<section class="page-section"><div class="section-head-ff"><h2 class="section-title-ff">${state.lang === 'nl' ? 'Combineer met' : 'Pair with'}</h2></div><div class="ff-product-grid">${related.map((x) => ffCardHTML(x)).join('')}</div></section>` : ''}`;
+      ${related.length ? `<section class="page-section"><div class="section-head-ff"><h2 class="section-title-ff">${esc(t('pairWith'))}</h2></div><div class="ff-product-grid">${related.map((x) => ffCardHTML(x)).join('')}</div></section>` : ''}`;
   };
 
   const renderGuides = () => `
@@ -799,7 +1121,7 @@
             <span>${esc(s.location)}</span>
             <span class="mono-sm">${esc(s.country)}</span>
             <span class="stockist-services mono-sm">${esc(s.services.join(' · '))}</span>
-            <a href="${esc(s.link)}" ${s.ext ? 'target="_blank" rel="noopener"' : ''} class="pill-btn">${esc(s.label)} <span class="pill-arrow">→</span></a>
+            <a href="${esc(s.link)}" ${s.ext ? 'target="_blank" rel="noopener"' : ''} class="pill-btn">${esc(t(s.labelKey))} <span class="pill-arrow">→</span></a>
           </div>`
           )
           .join('')}
@@ -812,19 +1134,19 @@
       <div class="contact-grid">
         <div>
           <h2 style="margin:0 0 12px;font-size:20px;font-weight:600;">${esc(ENTITY.name)}</h2>
-          <p style="margin:0 0 22px;color:var(--muted);">Vragen over pijpdiameters, voorraad of B2B-bestellingen? Neem rechtstreeks contact op met ons team in Gavere.</p>
+          <p style="margin:0 0 22px;color:var(--muted);">${esc(t('contactIntro'))}</p>
           <dl class="pipe-spec-list">
-            <div class="pipe-spec-row"><dt>Adres</dt><dd>${esc(ENTITY.address)}</dd></div>
-            <div class="pipe-spec-row"><dt>BTW / KBO</dt><dd class="tabular">${esc(ENTITY.vat)}</dd></div>
-            <div class="pipe-spec-row"><dt>E-mail</dt><dd><a href="mailto:${esc(ENTITY.email)}" style="text-decoration:underline;">${esc(ENTITY.email)}</a></dd></div>
-            <div class="pipe-spec-row"><dt>Telefoon</dt><dd class="tabular">${esc(ENTITY.phone)}</dd></div>
+            <div class="pipe-spec-row"><dt>${esc(t('addrLabel'))}</dt><dd>${esc(ENTITY.addressByLang[state.lang])}</dd></div>
+            <div class="pipe-spec-row"><dt>${esc(t('vatLabel'))}</dt><dd class="tabular">${esc(ENTITY.vat)}</dd></div>
+            <div class="pipe-spec-row"><dt>${esc(t('emailLabel'))}</dt><dd><a href="mailto:${esc(ENTITY.email)}" style="text-decoration:underline;">${esc(ENTITY.email)}</a></dd></div>
+            <div class="pipe-spec-row"><dt>${esc(t('phoneLabel'))}</dt><dd class="tabular">${esc(ENTITY.phone)}</dd></div>
           </dl>
         </div>
         <form id="contactForm">
-          <div class="form-field"><label for="cName">Naam</label><input id="cName" class="form-input" type="text" required></div>
-          <div class="form-field"><label for="cEmail">E-mail</label><input id="cEmail" class="form-input" type="email" required></div>
-          <div class="form-field"><label for="cMsg">Bericht</label><textarea id="cMsg" class="form-textarea" required></textarea></div>
-          <button type="submit" class="btn btn-primary">Verstuur bericht →</button>
+          <div class="form-field"><label for="cName">${esc(t('nameLabel'))}</label><input id="cName" class="form-input" type="text" required></div>
+          <div class="form-field"><label for="cEmail">${esc(t('emailLabel'))}</label><input id="cEmail" class="form-input" type="email" required></div>
+          <div class="form-field"><label for="cMsg">${esc(t('msgLabel'))}</label><textarea id="cMsg" class="form-textarea" required></textarea></div>
+          <button type="submit" class="btn btn-primary">${esc(t('sendBtn'))}</button>
           <div id="contactFormStatus"></div>
         </form>
       </div>
@@ -832,12 +1154,13 @@
 
   const renderLegal = (tab) => {
     state.activeLegal = tab || 'terms';
+    const note = state.lang !== 'nl' && state.activeLegal !== 'returns' ? `<div style="padding:12px 16px;background:var(--surface);margin-bottom:20px;font-size:12.5px;">${esc(t('legalFallbackNote'))}</div>` : '';
     const content =
       state.activeLegal === 'privacy'
-        ? state.catalog.legal.privacy_nl
+        ? note + state.catalog.legal.privacy_nl
         : state.activeLegal === 'returns'
-        ? `<h3>Herroepingsrecht &amp; Retourneren (14 dagen)</h3><p>Consumenten kunnen binnen <strong>14 dagen</strong> na ontvangst zonder opgave van redenen herroepen via <a href="mailto:info@canvascamp.com">info@canvascamp.com</a> of +32 9 352 01 01. Retouradres: CanvasCamp BV, Legen Heirweg 23 E, 9890 Gavere, België.</p>`
-        : state.catalog.legal.terms_nl;
+        ? t('returnsHtml')
+        : note + state.catalog.legal.terms_nl;
     return `
       <section class="page-section">
         <div class="section-head-ff"><h1 class="section-title-ff">${esc(state.activeLegal === 'privacy' ? t('privacy') : state.activeLegal === 'returns' ? t('returns') : t('terms'))}</h1></div>
@@ -858,12 +1181,12 @@
       <section class="page-section">
         <div class="section-head-ff"><h1 class="section-title-ff">Shopify CSV &amp; 301 Audit</h1></div>
         <div class="pipe-tabs" style="margin-bottom:32px;">
-          <div class="pipe-tab"><span class="pipe-tab-mm">${s.imported_products}</span><span class="pipe-tab-sub">${s.active_in_stock} active · ${s.draft_zero_or_neg_stock} draft (${s.excluded_junk} junk excluded)</span></div>
-          <div class="pipe-tab"><span class="pipe-tab-mm">€ 119,00</span><span class="pipe-tab-sub">SKU 910235 synced (${s.cc_synced_prices} CC prices matched)</span></div>
-          <div class="pipe-tab"><span class="pipe-tab-mm">${s.redirects_count}</span><span class="pipe-tab-sub">301 redirects from winnerwellstove.nl</span></div>
+          <div class="pipe-tab"><span class="pipe-tab-mm">${s.imported_products}</span><span class="pipe-tab-sub">${esc(t('auditSubtitleActive').replace('{a}', s.active_in_stock).replace('{d}', s.draft_zero_or_neg_stock).replace('{j}', s.excluded_junk))}</span></div>
+          <div class="pipe-tab"><span class="pipe-tab-mm">€ 119,00</span><span class="pipe-tab-sub">${esc(t('auditSubtitlePrice').replace('{n}', s.cc_synced_prices))}</span></div>
+          <div class="pipe-tab"><span class="pipe-tab-mm">${s.redirects_count}</span><span class="pipe-tab-sub">${esc(t('auditSubtitleRedir'))}</span></div>
         </div>
         <div class="legal-prose">
-          <p>Ready to upload: <code>dist/winnerwell-ff-theme.zip</code>, <code>shopify-import/winnerwell_products_shopify.csv</code>, and <code>shopify-import/winnerwell_redirects_shopify.csv</code>.</p>
+          <p>Languages ready: <strong>NL · FR · EN · DE</strong> (Shopify locales <code>nl.default.json</code>, <code>fr.json</code>, <code>en.json</code>, <code>de.json</code>).</p>
         </div>
       </section>`;
   };
@@ -875,6 +1198,11 @@
     const [path, query] = raw.split('?');
     const params = new URLSearchParams(query || '');
     if (params.get('pipe')) state.filters.pipe = params.get('pipe');
+    if (params.get('lang') && SUPPORTED_LANGS.includes(params.get('lang'))) {
+      state.lang = params.get('lang');
+      localStorage.setItem('ww_lang', state.lang);
+      renderShell();
+    }
     const app = qs('#app');
     if (path === '/' || path === '') app.innerHTML = renderHome();
     else if (path === '/shop') app.innerHTML = renderCollection();
@@ -972,8 +1300,7 @@
 
   document.addEventListener('change', (e) => {
     if (e.target.matches('[data-lang-select]')) {
-      state.lang = e.target.value;
-      render();
+      setLang(e.target.value);
     } else if (e.target.id === 'pipeFilterSelect') {
       state.filters.pipe = e.target.value;
       render();
@@ -989,7 +1316,7 @@
   document.addEventListener('submit', (e) => {
     if (e.target.id === 'contactForm') {
       e.preventDefault();
-      qs('#contactFormStatus').innerHTML = `<div class="form-status">${state.lang === 'nl' ? 'Bedankt — bericht lokaal gevalideerd.' : 'Thank you — message validated.'}</div>`;
+      qs('#contactFormStatus').innerHTML = `<div class="form-status">${esc(t('msgSent'))}</div>`;
       e.target.reset();
     } else if (e.target.id === 'newsletterForm') {
       e.preventDefault();
