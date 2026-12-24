@@ -1496,7 +1496,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
 
-  fetch('./data/catalog.json')
+  fetch('./data/catalog.json?v=6')
     .then((r) => r.json())
     .then((data) => {
       state.catalog = data;
