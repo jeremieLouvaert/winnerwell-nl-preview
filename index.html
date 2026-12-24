@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Winnerwell® NL — Officiële Benelux Storefront</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Draagbare 304 RVS en titanium houtkachels, rookkanalen en accessoires. Officiële Winnerwell dealer voor de Benelux — CanvasCamp BV.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23eae9e5' font-family='Arial,sans-serif' font-size='16' font-weight='700'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/theme.css">
+</head>
+<body>
+  <a class="skip-link mono" href="#app">Ga naar inhoud</a>
+
+  <!-- FF Shop 50px Full-Bleed Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="menuDrawer">Menu</button>
+      </div>
+
+      <a href="#/" class="brand-center">Winnerwell<sup>®</sup></a>
+
+      <div class="header-right">
+        <button type="button" class="icon-btn" id="searchToggle" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+        </button>
+        <button type="button" class="bag-btn" id="cartToggle">
+          <span class="bag-label" id="bagLabel">Bag</span>
+          <span class="bag-pill" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Width Slide-Down Menu Overlay -->
+  <div class="menu-drawer" id="menuDrawer" aria-hidden="true"></div>
+
+  <main id="app" tabindex="-1"></main>
+
+  <!-- FF Shop Newsletter Bar + Minimal 4-Col Footer -->
+  <div id="newsletterSlot"></div>
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Bag (0)</h2>
+      <button type="button" class="mono-sm" data-close-all id="drawerCloseBtn">Sluiten ×</button>
+    </div>
+    <div class="shipping-bar">
+      <div id="shippingMsg"></div>
+      <div class="shipping-track"><div class="shipping-fill" id="shippingFill" style="width:0%;"></div></div>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="form-field" style="margin-bottom:14px;">
+        <label for="cartNoteInput" id="cartNoteLabel">Bestelnotitie (optioneel)</label>
+        <input id="cartNoteInput" class="form-input" style="padding:9px 14px;font-size:12.5px;border-radius:999px;" type="text" placeholder="Bijv. leverdatum of B2B referentie">
+      </div>
+      <div class="cart-subtotal">
+        <span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;" id="cartSubtotalLabel">Subtotaal</span>
+        <span class="price" style="font-size:17px;" id="cartSubtotal">€ 0,00</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px;" id="cartVatNote">Incl. BTW · Verzendkosten berekend bij kassa</div>
+      <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">Ga door naar kassa →</button>
+    </div>
+  </aside>
+
+  <!-- Instant Search Modal -->
+  <div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search products">
+    <div class="search-input-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--muted);margin-right:10px;flex-shrink:0;">
+        <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>
+      </svg>
+      <input type="search" class="search-input" id="searchInput" autocomplete="off" placeholder="Zoek op naam, SKU of pijpdiameter...">
+      <button type="button" class="mono-sm" data-close-all>ESC</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- Guide Reader Modal -->
+  <div class="reader-modal" id="readerModal" role="dialog" aria-modal="true" aria-label="Article">
+    <div class="drawer-head">
+      <h2 id="readerMeta">GIDS</h2>
+      <button type="button" class="mono-sm" data-close-all>Sluiten ×</button>
+    </div>
+    <div class="reader-body" id="readerBody"></div>
+  </div>
+
+  <div class="overlay" id="overlay" data-close-all></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
