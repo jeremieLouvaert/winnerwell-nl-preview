@@ -610,33 +610,36 @@
 
   const CAROUSEL_SLIDES = [
     {
-      type: 'image',
-      src: './assets/editorial/banner_bw.jpg',
+      type: 'video',
+      src: './assets/media/meadow_bw_loop.mp4',
+      poster: './assets/editorial/banner_bw.jpg',
       caption: {
-        nl: 'Noordse weide — 304 RVS (Foto & Film Carousel)',
-        fr: 'Prairie nordique — Inox 304 (Carrousel Photo & Vidéo)',
-        en: 'Nordic Meadow — 304 Stainless (Stills & Motion)',
-        de: 'Nordische Wiese — 304 Edelstahl (Foto & Film)',
+        nl: 'Noordse weide — 304 RVS (Loop 00:08)',
+        fr: 'Prairie nordique — Inox 304 (Boucle 00:08)',
+        en: 'Nordic Meadow — 304 Stainless (Loop 00:08)',
+        de: 'Nordische Wiese — 304 Edelstahl (Loop 00:08)',
       },
     },
     {
-      type: 'image',
-      src: './assets/editorial/spotlight_flame.jpg',
+      type: 'video',
+      src: './assets/media/dusk_flame_loop.mp4',
+      poster: './assets/editorial/spotlight_flame.jpg',
       caption: {
-        nl: 'Schemer in bell tent — vuurvaste mat & amber vuurgloed',
-        fr: 'Crépuscule sous tente cloche — tapis ignifugé & braises',
-        en: 'Dusk in Bell Tent — Fireproof Mat & Amber Glow',
-        de: 'Dämmerung im Glockenzelt — Schutzmatte & Glut',
+        nl: 'Schemer in bell tent — vuurgloed (Loop 00:08)',
+        fr: 'Crépuscule sous tente cloche — lueur (Boucle 00:08)',
+        en: 'Dusk in Bell Tent — Firelight (Loop 00:08)',
+        de: 'Dämmerung im Glockenzelt — Glut (Loop 00:08)',
       },
     },
     {
-      type: 'image',
-      src: './assets/editorial/hero_stove.jpg',
+      type: 'video',
+      src: './assets/media/open_air_loop.mp4',
+      poster: './assets/editorial/hero_stove.jpg',
       caption: {
-        nl: 'Open lucht — Nomad Series in hoog herfstgras',
-        fr: 'Plein air — Série Nomad dans l’herbe haute',
-        en: 'Open Air — Nomad Series in Tall Grass',
-        de: 'Im Freien — Nomad-Serie im hohen Gras',
+        nl: 'Open lucht — Nomad Series (Loop 00:08)',
+        fr: 'Plein air — Série Nomad (Boucle 00:08)',
+        en: 'Open Air — Nomad Series (Loop 00:08)',
+        de: 'Im Freien — Nomad-Serie (Loop 00:08)',
       },
     },
     {
@@ -694,6 +697,28 @@
       type: 'image',
       tag: 'detail',
       caption: { nl: 'Percolator & RVS rooster — materiaalstudie', fr: 'Percolateur & grille inox — étude matière', en: 'Percolator & Grate — Material Study', de: 'Perkolator & Rost — Materialstudie' },
+    },
+    {
+      src: './assets/media/meadow_bw_loop.mp4',
+      poster: './assets/editorial/banner_bw.jpg',
+      type: 'video',
+      tag: 'motion',
+      wide: true,
+      caption: { nl: 'Noordse weide — monochrome loop (00:08)', fr: 'Prairie nordique — boucle monochrome (00:08)', en: 'Nordic Meadow — Monochrome Loop (00:08)', de: 'Nordische Wiese — Monochrom-Loop (00:08)' },
+    },
+    {
+      src: './assets/media/dusk_flame_loop.mp4',
+      poster: './assets/editorial/spotlight_flame.jpg',
+      type: 'video',
+      tag: 'motion',
+      caption: { nl: 'Schemer in bell tent — vuurgloed loop (00:08)', fr: 'Crépuscule sous tente cloche — boucle lueur (00:08)', en: 'Dusk in Bell Tent — Firelight Loop (00:08)', de: 'Dämmerung im Glockenzelt — Glut-Loop (00:08)' },
+    },
+    {
+      src: './assets/media/open_air_loop.mp4',
+      poster: './assets/editorial/hero_stove.jpg',
+      type: 'video',
+      tag: 'motion',
+      caption: { nl: 'Open lucht — Nomad Series loop (00:08)', fr: 'Plein air — boucle Série Nomad (00:08)', en: 'Open Air — Nomad Series Loop (00:08)', de: 'Im Freien — Nomad-Serie Loop (00:08)' },
     },
   ];
 
@@ -1122,7 +1147,7 @@
               <div class="ff-carousel-slide ${i === state.carouselIdx ? 'is-active' : ''}" data-slide="${i}">
                 ${
                   sl.type === 'video'
-                    ? `<video src="${esc(sl.src)}" autoplay muted loop playsinline ${sl.poster ? `poster="${esc(sl.poster)}"` : ''}></video>`
+                    ? `<video src="${esc(sl.src)}" ${i === state.carouselIdx ? 'autoplay' : ''} muted loop playsinline preload="${i === state.carouselIdx ? 'auto' : 'metadata'}" ${sl.poster ? `poster="${esc(sl.poster)}"` : ''}></video>`
                     : `<img src="${esc(sl.src)}" alt="${esc(sl.caption[state.lang])}" ${i === 0 ? '' : 'loading="lazy"'}>`
                 }
               </div>`
@@ -1333,8 +1358,8 @@
   };
 
   const getFilteredGallery = () =>
-    state.galleryFilter === 'all' || state.galleryFilter === 'motion'
-      ? (state.galleryFilter === 'motion' ? [] : GALLERY_ITEMS)
+    state.galleryFilter === 'all'
+      ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((g) => g.tag === state.galleryFilter);
 
   const openLightbox = (idx) => {
@@ -1355,6 +1380,12 @@
 
   const renderGallery = () => {
     const items = getFilteredGallery();
+    const stillCount = items.filter((g) => g.type !== 'video').length;
+    const motionCount = items.filter((g) => g.type === 'video').length;
+    const countLabel = [
+      stillCount ? `${stillCount} still${stillCount === 1 ? '' : 's'}` : '',
+      motionCount ? `${motionCount} loop${motionCount === 1 ? '' : 's'}` : '',
+    ].filter(Boolean).join(' · ');
     const tabs = [
       { id: 'all', nl: 'Alles', fr: 'Tout', en: 'All', de: 'Alle' },
       { id: 'camp', nl: 'Camp', fr: 'Camp', en: 'Camp', de: 'Camp' },
@@ -1371,7 +1402,7 @@
           <div class="filter-group">
             ${tabs.map((tb) => `<button type="button" class="chip ${state.galleryFilter === tb.id ? 'is-active' : ''}" data-gallery-filter="${tb.id}">${esc(tb[state.lang])}</button>`).join('')}
           </div>
-          <span style="font-size:11.5px;color:var(--muted);">${items.length} still${items.length === 1 ? '' : 's'} · 1 motion slot</span>
+          <span style="font-size:11.5px;color:var(--muted);">${esc(countLabel)}</span>
         </div>
         <div class="ff-gallery-grid">
           ${items
@@ -1379,26 +1410,19 @@
               (g, i) => `
             <figure class="ff-gallery-item ${g.wide ? 'is-wide' : ''}">
               <button type="button" class="ff-gallery-frame" data-lightbox-open="${i}" aria-label="${esc(g.caption[state.lang])}">
-                <img src="${esc(g.src)}" alt="${esc(g.caption[state.lang])}" ${i < 2 ? '' : 'loading="lazy"'}>
+                ${
+                  g.type === 'video'
+                    ? `<video src="${esc(g.src)}" autoplay muted loop playsinline preload="metadata" ${g.poster ? `poster="${esc(g.poster)}"` : ''}></video>`
+                    : `<img src="${esc(g.src)}" alt="${esc(g.caption[state.lang])}" ${i < 2 ? '' : 'loading="lazy"'}>`
+                }
               </button>
               <figcaption class="ff-gallery-cap">
                 <span>${esc(g.caption[state.lang])}</span>
-                <span class="ff-journal-date" style="text-transform:uppercase;font-size:11px;">${esc(g.tag)}</span>
+                <span class="ff-journal-date" style="text-transform:uppercase;font-size:11px;">${g.type === 'video' ? 'MP4 · 00:08' : esc(g.tag)}</span>
               </figcaption>
             </figure>`
             )
             .join('')}
-          ${
-            state.galleryFilter === 'all' || state.galleryFilter === 'motion'
-              ? `<figure class="ff-gallery-item is-wide">
-                   <div class="ff-gallery-frame ff-motion-slot">
-                     <span class="mono-sm">MP4 / WEBM · 16:9 · LOOP</span>
-                     <strong>${esc(t('galleryMotionTitle'))}</strong>
-                     <span style="max-width:44ch;font-size:12.5px;">${esc(t('galleryMotionDesc'))}</span>
-                   </div>
-                 </figure>`
-              : ''
-          }
         </div>
       </section>`;
   };
@@ -1771,6 +1795,14 @@
       if (Math.abs(dx) > 48) go(dx < 0 ? state.carouselIdx + 1 : state.carouselIdx - 1);
     });
 
+    // Ensure only the active slide's video plays on initial mount
+    slides.forEach((s, i) => {
+      const vid = qs('video', s);
+      if (!vid) return;
+      if (i === state.carouselIdx && !reduced) vid.play().catch(() => {});
+      else vid.pause();
+    });
+
     scheduleNext();
   };
 
@@ -2034,6 +2066,15 @@
     qs('#menuToggle').textContent = open ? t('close') : t('menu');
     document.body.classList.toggle('scroll-locked', open);
   });
+  // Close menu when clicking brand wordmark or empty background inside menu drawer
+  qs('.brand-center')?.addEventListener('click', () => {
+    if (qs('#menuDrawer').classList.contains('is-open')) closeAll();
+  });
+  qs('#menuDrawer')?.addEventListener('click', (e) => {
+    if (!e.target.closest('a, button, select, input, textarea, label')) {
+      closeAll();
+    }
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAll();
     if (state.lightboxIdx >= 0) {
@@ -2046,7 +2087,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
 
-  fetch('./data/catalog.json?v=10')
+  fetch('./data/catalog.json?v=11')
     .then((r) => r.json())
     .then((data) => {
       state.catalog = data;
