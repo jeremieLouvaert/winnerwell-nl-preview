@@ -610,14 +610,13 @@
 
   const CAROUSEL_SLIDES = [
     {
-      type: 'video',
-      src: './assets/media/meadow_bw_loop.mp4?v=omni3',
-      poster: './assets/editorial/banner_bw.jpg',
+      type: 'image',
+      src: './assets/editorial/banner_bw.jpg',
       caption: {
-        nl: 'Noordse weide — 304 RVS (Ping-Pong · 00:06)',
-        fr: 'Prairie nordique — Inox 304 (Ping-Pong · 00:06)',
-        en: 'Nordic Meadow — 304 Stainless (Ping-Pong · 00:06)',
-        de: 'Nordische Wiese — 304 Edelstahl (Ping-Pong · 00:06)',
+        nl: 'Noordse weide — 304 RVS',
+        fr: 'Prairie nordique — Inox 304',
+        en: 'Nordic Meadow — 304 Stainless',
+        de: 'Nordische Wiese — 304 Edelstahl',
       },
     },
     {
@@ -635,21 +634,20 @@
       type: 'image',
       src: './assets/editorial/hero_stove.jpg',
       caption: {
-        nl: 'Open lucht — Nomad Series (Foto)',
-        fr: 'Plein air — Série Nomad (Photo)',
-        en: 'Open Air — Nomad Series (Still)',
-        de: 'Im Freien — Nomad-Serie (Foto)',
+        nl: 'Open lucht — Nomad Series',
+        fr: 'Plein air — Série Nomad',
+        en: 'Open Air — Nomad Series',
+        de: 'Im Freien — Nomad-Serie',
       },
     },
     {
-      type: 'video',
-      src: './assets/media/twilight_lake_loop.mp4?v=omni2',
-      poster: './assets/editorial/twilight_lake.jpg',
+      type: 'image',
+      src: './assets/editorial/journal_2.jpg',
       caption: {
-        nl: 'Blauwe uur aan het meer — bell tent (Ping-Pong · 00:09)',
-        fr: 'Heure bleue au lac — tente cloche (Ping-Pong · 00:09)',
-        en: 'Blue-Hour Lake — Bell Tent (Ping-Pong · 00:09)',
-        de: 'Blaue Stunde am See — Glockenzelt (Ping-Pong · 00:09)',
+        nl: 'Avondstook achter keramisch kijkglas',
+        fr: 'Feu du soir derrière la vitre céramique',
+        en: 'Evening Burn Behind Ceramic Glass',
+        de: 'Abendfeuer hinter Keramikglas',
       },
     },
   ];
@@ -699,29 +697,13 @@
       caption: { nl: 'Percolator & RVS rooster — materiaalstudie', fr: 'Percolateur & grille inox — étude matière', en: 'Percolator & Grate — Material Study', de: 'Perkolator & Rost — Materialstudie' },
     },
     {
-      src: './assets/media/meadow_bw_loop.mp4?v=omni3',
-      poster: './assets/editorial/banner_bw.jpg',
-      type: 'video',
-      tag: 'motion',
-      badge: 'PING-PONG · 00:06',
-      wide: true,
-      caption: { nl: 'Noordse weide — bries & lichte rook (00:06)', fr: 'Prairie nordique — brise & fumée légère (00:06)', en: 'Nordic Meadow — Breeze & Light Smoke (00:06)', de: 'Nordische Wiese — Brise & leichter Rauch (00:06)' },
-    },
-    {
       src: './assets/media/dusk_flame_loop.mp4?v=omni1',
       poster: './assets/editorial/spotlight_flame.jpg',
       type: 'video',
       tag: 'motion',
       badge: 'OMNI · 00:07',
+      wide: true,
       caption: { nl: 'Schemer in bell tent — levend vuur (00:07)', fr: 'Crépuscule sous tente cloche — feu vivant (00:07)', en: 'Dusk in Bell Tent — Live Flame (00:07)', de: 'Dämmerung im Glockenzelt — Flamme (00:07)' },
-    },
-    {
-      src: './assets/media/twilight_lake_loop.mp4?v=omni2',
-      poster: './assets/editorial/twilight_lake.jpg',
-      type: 'video',
-      tag: 'motion',
-      badge: 'PING-PONG · 00:09',
-      caption: { nl: 'Blauwe uur aan het meer — bell tent (00:09)', fr: 'Heure bleue au lac — tente cloche (00:09)', en: 'Blue-Hour Lake — Bell Tent (00:09)', de: 'Blaue Stunde am See — Glockenzelt (00:09)' },
     },
   ];
 
