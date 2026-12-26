@@ -611,35 +611,35 @@
   const CAROUSEL_SLIDES = [
     {
       type: 'video',
-      src: './assets/media/meadow_bw_loop.mp4',
+      src: './assets/media/meadow_bw_loop.mp4?v=omni1',
       poster: './assets/editorial/banner_bw.jpg',
       caption: {
-        nl: 'Noordse weide — 304 RVS (Loop 00:08)',
-        fr: 'Prairie nordique — Inox 304 (Boucle 00:08)',
-        en: 'Nordic Meadow — 304 Stainless (Loop 00:08)',
-        de: 'Nordische Wiese — 304 Edelstahl (Loop 00:08)',
+        nl: 'Noordse weide — 304 RVS (Omni Film · 00:07)',
+        fr: 'Prairie nordique — Inox 304 (Film Omni · 00:07)',
+        en: 'Nordic Meadow — 304 Stainless (Omni Film · 00:07)',
+        de: 'Nordische Wiese — 304 Edelstahl (Omni Film · 00:07)',
       },
     },
     {
       type: 'video',
-      src: './assets/media/dusk_flame_loop.mp4',
+      src: './assets/media/dusk_flame_loop.mp4?v=omni1',
       poster: './assets/editorial/spotlight_flame.jpg',
       caption: {
-        nl: 'Schemer in bell tent — vuurgloed (Loop 00:08)',
-        fr: 'Crépuscule sous tente cloche — lueur (Boucle 00:08)',
-        en: 'Dusk in Bell Tent — Firelight (Loop 00:08)',
-        de: 'Dämmerung im Glockenzelt — Glut (Loop 00:08)',
+        nl: 'Schemer in bell tent — vuurgloed (Omni Film · 00:07)',
+        fr: 'Crépuscule sous tente cloche — lueur (Film Omni · 00:07)',
+        en: 'Dusk in Bell Tent — Firelight (Omni Film · 00:07)',
+        de: 'Dämmerung im Glockenzelt — Glut (Omni Film · 00:07)',
       },
     },
     {
       type: 'video',
-      src: './assets/media/open_air_loop.mp4',
+      src: './assets/media/open_air_loop.mp4?v=omni1',
       poster: './assets/editorial/hero_stove.jpg',
       caption: {
-        nl: 'Open lucht — Nomad Series (Loop 00:08)',
-        fr: 'Plein air — Série Nomad (Boucle 00:08)',
-        en: 'Open Air — Nomad Series (Loop 00:08)',
-        de: 'Im Freien — Nomad-Serie (Loop 00:08)',
+        nl: 'Open lucht — Nomad Series (Omni Film · 00:07)',
+        fr: 'Plein air — Série Nomad (Film Omni · 00:07)',
+        en: 'Open Air — Nomad Series (Omni Film · 00:07)',
+        de: 'Im Freien — Nomad-Serie (Omni Film · 00:07)',
       },
     },
     {
@@ -699,26 +699,26 @@
       caption: { nl: 'Percolator & RVS rooster — materiaalstudie', fr: 'Percolateur & grille inox — étude matière', en: 'Percolator & Grate — Material Study', de: 'Perkolator & Rost — Materialstudie' },
     },
     {
-      src: './assets/media/meadow_bw_loop.mp4',
+      src: './assets/media/meadow_bw_loop.mp4?v=omni1',
       poster: './assets/editorial/banner_bw.jpg',
       type: 'video',
       tag: 'motion',
       wide: true,
-      caption: { nl: 'Noordse weide — monochrome loop (00:08)', fr: 'Prairie nordique — boucle monochrome (00:08)', en: 'Nordic Meadow — Monochrome Loop (00:08)', de: 'Nordische Wiese — Monochrom-Loop (00:08)' },
+      caption: { nl: 'Noordse weide — rook & wind (00:07)', fr: 'Prairie nordique — fumée & vent (00:07)', en: 'Nordic Meadow — Smoke & Wind (00:07)', de: 'Nordische Wiese — Rauch & Wind (00:07)' },
     },
     {
-      src: './assets/media/dusk_flame_loop.mp4',
+      src: './assets/media/dusk_flame_loop.mp4?v=omni1',
       poster: './assets/editorial/spotlight_flame.jpg',
       type: 'video',
       tag: 'motion',
-      caption: { nl: 'Schemer in bell tent — vuurgloed loop (00:08)', fr: 'Crépuscule sous tente cloche — boucle lueur (00:08)', en: 'Dusk in Bell Tent — Firelight Loop (00:08)', de: 'Dämmerung im Glockenzelt — Glut-Loop (00:08)' },
+      caption: { nl: 'Schemer in bell tent — levend vuur (00:07)', fr: 'Crépuscule sous tente cloche — feu vivant (00:07)', en: 'Dusk in Bell Tent — Live Flame (00:07)', de: 'Dämmerung im Glockenzelt — Flamme (00:07)' },
     },
     {
-      src: './assets/media/open_air_loop.mp4',
+      src: './assets/media/open_air_loop.mp4?v=omni1',
       poster: './assets/editorial/hero_stove.jpg',
       type: 'video',
       tag: 'motion',
-      caption: { nl: 'Open lucht — Nomad Series loop (00:08)', fr: 'Plein air — boucle Série Nomad (00:08)', en: 'Open Air — Nomad Series Loop (00:08)', de: 'Im Freien — Nomad-Serie Loop (00:08)' },
+      caption: { nl: 'Open lucht — Nomad Series (00:07)', fr: 'Plein air — Série Nomad (00:07)', en: 'Open Air — Nomad Series (00:07)', de: 'Im Freien — Nomad-Serie (00:07)' },
     },
   ];
 
@@ -1418,7 +1418,7 @@
               </button>
               <figcaption class="ff-gallery-cap">
                 <span>${esc(g.caption[state.lang])}</span>
-                <span class="ff-journal-date" style="text-transform:uppercase;font-size:11px;">${g.type === 'video' ? 'MP4 · 00:08' : esc(g.tag)}</span>
+                <span class="ff-journal-date" style="text-transform:uppercase;font-size:11px;">${g.type === 'video' ? 'OMNI · 00:07' : esc(g.tag)}</span>
               </figcaption>
             </figure>`
             )
