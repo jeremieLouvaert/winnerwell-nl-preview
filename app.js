@@ -611,13 +611,13 @@
   const CAROUSEL_SLIDES = [
     {
       type: 'video',
-      src: './assets/media/meadow_bw_loop.mp4?v=omni2',
-      poster: './assets/editorial/banner_bw_v2.jpg',
+      src: './assets/media/meadow_bw_loop.mp4?v=omni3',
+      poster: './assets/editorial/banner_bw.jpg',
       caption: {
-        nl: 'Noordse weide — mist & wind (Ping-Pong · 00:09)',
-        fr: 'Prairie nordique — brume & vent (Ping-Pong · 00:09)',
-        en: 'Nordic Meadow — Mist & Wind (Ping-Pong · 00:09)',
-        de: 'Nordische Wiese — Nebel & Wind (Ping-Pong · 00:09)',
+        nl: 'Noordse weide — 304 RVS (Ping-Pong · 00:06)',
+        fr: 'Prairie nordique — Inox 304 (Ping-Pong · 00:06)',
+        en: 'Nordic Meadow — 304 Stainless (Ping-Pong · 00:06)',
+        de: 'Nordische Wiese — 304 Edelstahl (Ping-Pong · 00:06)',
       },
     },
     {
@@ -656,7 +656,7 @@
 
   const GALLERY_ITEMS = [
     {
-      src: './assets/editorial/banner_bw_v2.jpg',
+      src: './assets/editorial/banner_bw.jpg',
       type: 'image',
       tag: 'camp',
       wide: true,
@@ -699,13 +699,13 @@
       caption: { nl: 'Percolator & RVS rooster — materiaalstudie', fr: 'Percolateur & grille inox — étude matière', en: 'Percolator & Grate — Material Study', de: 'Perkolator & Rost — Materialstudie' },
     },
     {
-      src: './assets/media/meadow_bw_loop.mp4?v=omni2',
-      poster: './assets/editorial/banner_bw_v2.jpg',
+      src: './assets/media/meadow_bw_loop.mp4?v=omni3',
+      poster: './assets/editorial/banner_bw.jpg',
       type: 'video',
       tag: 'motion',
-      badge: 'PING-PONG · 00:09',
+      badge: 'PING-PONG · 00:06',
       wide: true,
-      caption: { nl: 'Noordse weide — mist & wind (00:09)', fr: 'Prairie nordique — brume & vent (00:09)', en: 'Nordic Meadow — Mist & Wind (00:09)', de: 'Nordische Wiese — Nebel & Wind (00:09)' },
+      caption: { nl: 'Noordse weide — bries & lichte rook (00:06)', fr: 'Prairie nordique — brise & fumée légère (00:06)', en: 'Nordic Meadow — Breeze & Light Smoke (00:06)', de: 'Nordische Wiese — Brise & leichter Rauch (00:06)' },
     },
     {
       src: './assets/media/dusk_flame_loop.mp4?v=omni1',
