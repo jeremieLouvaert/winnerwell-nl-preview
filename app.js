@@ -608,6 +608,49 @@
     { id: 'transport', nl: 'Vervoer', fr: 'Transport', en: 'Transport', de: 'Transport' },
   ];
 
+  const CAROUSEL_SLIDES = [
+    {
+      type: 'image',
+      src: './assets/editorial/banner_bw.jpg',
+      caption: {
+        nl: 'Noordse weide — 304 RVS (Foto & Film Carousel)',
+        fr: 'Prairie nordique — Inox 304 (Carrousel Photo & Vidéo)',
+        en: 'Nordic Meadow — 304 Stainless (Stills & Motion)',
+        de: 'Nordische Wiese — 304 Edelstahl (Foto & Film)',
+      },
+    },
+    {
+      type: 'image',
+      src: './assets/editorial/spotlight_flame.jpg',
+      caption: {
+        nl: 'Schemer in bell tent — vuurvaste mat & amber vuurgloed',
+        fr: 'Crépuscule sous tente cloche — tapis ignifugé & braises',
+        en: 'Dusk in Bell Tent — Fireproof Mat & Amber Glow',
+        de: 'Dämmerung im Glockenzelt — Schutzmatte & Glut',
+      },
+    },
+    {
+      type: 'image',
+      src: './assets/editorial/hero_stove.jpg',
+      caption: {
+        nl: 'Open lucht — Nomad Series in hoog herfstgras',
+        fr: 'Plein air — Série Nomad dans l’herbe haute',
+        en: 'Open Air — Nomad Series in Tall Grass',
+        de: 'Im Freien — Nomad-Serie im hohen Gras',
+      },
+    },
+    {
+      type: 'image',
+      src: './assets/editorial/journal_2.jpg',
+      caption: {
+        nl: 'Avondstook achter keramisch kijkglas',
+        fr: 'Feu du soir derrière la vitre céramique',
+        en: 'Evening Burn Behind Ceramic Glass',
+        de: 'Abendfeuer hinter Keramikglas',
+      },
+    },
+  ];
+
   const GALLERY_ITEMS = [
     {
       src: './assets/editorial/banner_bw.jpg',
@@ -669,6 +712,7 @@
     cart: JSON.parse(localStorage.getItem('ww_cart') || '[]'),
     filters: { collection: 'all', pipe: 'all', includeDrafts: false, sort: 'featured' },
     activePipeTab: '63mm',
+    carouselIdx: 0,
     finderSize: '53mm',
     finderPriority: 'heat',
     faqCat: 'all',
@@ -1070,9 +1114,37 @@
         </div>
       </section>
 
-      <section class="ff-banner">
-        <div class="ff-banner-frame">
-          <img src="./assets/editorial/banner_bw.jpg" alt="Winnerwell wood stove in misty Nordic meadow campaign">
+      <section class="ff-banner" data-ff-carousel>
+        <div class="ff-carousel" id="homeCarousel">
+          <div class="ff-banner-frame" id="carouselFrame">
+            ${CAROUSEL_SLIDES.map(
+              (sl, i) => `
+              <div class="ff-carousel-slide ${i === state.carouselIdx ? 'is-active' : ''}" data-slide="${i}">
+                ${
+                  sl.type === 'video'
+                    ? `<video src="${esc(sl.src)}" autoplay muted loop playsinline ${sl.poster ? `poster="${esc(sl.poster)}"` : ''}></video>`
+                    : `<img src="${esc(sl.src)}" alt="${esc(sl.caption[state.lang])}" ${i === 0 ? '' : 'loading="lazy"'}>`
+                }
+              </div>`
+            ).join('')}
+            <button type="button" class="ff-carousel-edge prev" data-car-prev aria-label="Previous slide">[←] Prev</button>
+            <button type="button" class="ff-carousel-edge next" data-car-next aria-label="Next slide">Next [→]</button>
+          </div>
+          <div class="ff-carousel-bar">
+            <div class="ff-carousel-meta">
+              <span class="ff-carousel-index" id="carIndex">(${String(state.carouselIdx + 1).padStart(2, '0')} / ${String(CAROUSEL_SLIDES.length).padStart(2, '0')})</span>
+              <span class="ff-carousel-caption" id="carCaption">${esc(CAROUSEL_SLIDES[state.carouselIdx].caption[state.lang])}</span>
+            </div>
+            <div class="ff-carousel-progress">
+              ${CAROUSEL_SLIDES.map(
+                (_, i) => `<button type="button" class="ff-prog-seg ${i < state.carouselIdx ? 'is-done' : i === state.carouselIdx ? 'is-active' : ''}" data-car-goto="${i}" aria-label="Slide ${i + 1}"><span class="ff-prog-fill"></span></button>`
+              ).join('')}
+            </div>
+            <div class="ff-carousel-btns">
+              <button type="button" class="circle-arrow" data-car-prev aria-label="Previous">←</button>
+              <button type="button" class="circle-arrow" data-car-next aria-label="Next">→</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1624,6 +1696,139 @@
     else if (path === '/migration-audit') app.innerHTML = renderAudit();
     else app.innerHTML = renderHome();
     renderCart();
+    initCarousel();
+    initMotion();
+  };
+
+  let carouselTimer;
+  const initCarousel = () => {
+    clearTimeout(carouselTimer);
+    const root = qs('#homeCarousel');
+    if (!root) return;
+    const slides = qsa('.ff-carousel-slide', root);
+    const segs = qsa('.ff-prog-seg', root);
+    const frame = qs('#carouselFrame', root);
+    const idxEl = qs('#carIndex', root);
+    const capEl = qs('#carCaption', root);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pad = (n) => String(n).padStart(2, '0');
+
+    const scheduleNext = () => {
+      clearTimeout(carouselTimer);
+      if (!reduced && !root.classList.contains('is-paused')) {
+        carouselTimer = setTimeout(() => go(state.carouselIdx + 1), 6000);
+      }
+    };
+
+    const go = (next) => {
+      const idx = ((next % slides.length) + slides.length) % slides.length;
+      state.carouselIdx = idx;
+      slides.forEach((s, i) => {
+        const active = i === idx;
+        s.classList.toggle('is-active', active);
+        const vid = qs('video', s);
+        if (vid) {
+          if (active) vid.play().catch(() => {});
+          else vid.pause();
+        }
+      });
+      segs.forEach((seg, i) => {
+        seg.classList.remove('is-active', 'is-done');
+        if (i < idx) seg.classList.add('is-done');
+        else if (i === idx) {
+          void seg.offsetWidth;
+          seg.classList.add('is-active');
+        }
+      });
+      if (idxEl) idxEl.textContent = `(${pad(idx + 1)} / ${pad(slides.length)})`;
+      if (capEl) capEl.textContent = CAROUSEL_SLIDES[idx].caption[state.lang];
+      scheduleNext();
+    };
+
+    root.addEventListener('click', (e) => {
+      if (e.target.closest('[data-car-prev]')) go(state.carouselIdx - 1);
+      else if (e.target.closest('[data-car-next]')) go(state.carouselIdx + 1);
+      const goto = e.target.closest('[data-car-goto]');
+      if (goto) go(Number(goto.dataset.carGoto));
+    });
+
+    root.addEventListener('mouseenter', () => {
+      root.classList.add('is-paused');
+      clearTimeout(carouselTimer);
+    });
+    root.addEventListener('mouseleave', () => {
+      root.classList.remove('is-paused');
+      scheduleNext();
+    });
+
+    // Touch / pointer swipe
+    let startX = null;
+    frame?.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+    frame?.addEventListener('pointerup', (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 48) go(dx < 0 ? state.carouselIdx + 1 : state.carouselIdx - 1);
+    });
+
+    scheduleNext();
+  };
+
+  // Simon Holm-inspired GSAP + ScrollTrigger choreography (safe reduced-motion bypass)
+  const initMotion = () => {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const { gsap, ScrollTrigger } = window;
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.getAll().forEach((st) => st.kill());
+
+    // Hairline draws + calm baseline text lifts
+    const heroTag = qs('.ff-hero-tagline');
+    if (heroTag) {
+      gsap.from(heroTag, { y: 18, opacity: 0, duration: 0.85, ease: 'power4.out', clearProps: 'transform,opacity' });
+    }
+    const catRows = qsa('.ff-cat-row');
+    if (catRows.length) {
+      gsap.from(catRows, { y: 14, opacity: 0, duration: 0.68, stagger: 0.055, ease: 'power3.out', delay: 0.08, clearProps: 'transform,opacity' });
+    }
+    const heroImg = qs('.ff-hero-stage img');
+    if (heroImg) {
+      gsap.fromTo(
+        heroImg,
+        { yPercent: -3, scale: 1.06 },
+        {
+          yPercent: 3,
+          scale: 1.06,
+          ease: 'none',
+          scrollTrigger: { trigger: '.ff-hero', start: 'top top', end: 'bottom top', scrub: true },
+        }
+      );
+    }
+
+    qsa('.ff-statement p, .ff-about-block p, .section-title-ff, .ff-spotlight-box').forEach((el) => {
+      gsap.from(el, {
+        y: 26,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+      });
+    });
+
+    qsa('.ff-product-grid, .ff-journal-grid').forEach((grid) => {
+      const children = qsa(':scope > *', grid);
+      if (!children.length) return;
+      gsap.from(children.slice(0, 12), {
+        y: 20,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.05,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: grid, start: 'top 88%', once: true },
+      });
+    });
   };
 
   // Events
@@ -1841,7 +2046,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
 
-  fetch('./data/catalog.json?v=9')
+  fetch('./data/catalog.json?v=10')
     .then((r) => r.json())
     .then((data) => {
       state.catalog = data;
