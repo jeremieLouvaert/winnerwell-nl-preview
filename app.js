@@ -1883,7 +1883,17 @@
     const ab = e.target.closest('[data-acc-btn]');
     if (ab) {
       const it = ab.closest('.accordion-item');
-      ab.setAttribute('aria-expanded', String(it.classList.toggle('is-open')));
+      const willOpen = !it.classList.contains('is-open');
+      const list = it.closest('.accordion-list');
+      if (willOpen && list) {
+        qsa('.accordion-item.is-open', list).forEach((sib) => {
+          if (sib === it) return;
+          sib.classList.remove('is-open');
+          qs('[data-acc-btn]', sib)?.setAttribute('aria-expanded', 'false');
+        });
+      }
+      it.classList.toggle('is-open', willOpen);
+      ab.setAttribute('aria-expanded', String(willOpen));
       return;
     }
     const th = e.target.closest('[data-thumb-src]');
